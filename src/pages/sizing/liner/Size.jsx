@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
 import RedirectIcon from "../../../components/RedirectIcon";
 import { trackSizingCompleted } from "../../../components/trackSizingCompleted";
+import { getLinerSizingChartPath } from "../../../data/sizingCharts";
 
 // Product Assets
 import cushionGelLinerImg from "../../../assets/products/cushionGelLiner.png";
@@ -179,11 +180,7 @@ export default function SizeLiner() {
 
   /** ---------- Dynamic PDF Handlers ---------- */
   const handleOpenSizingChart = () => {
-    const isFrench = i18n.language?.startsWith("fr");
-    const chartPath = isFrench
-      ? "/Sizing Charts/LNR_SIZING-CHART_FR.pdf"
-      : "/Sizing Charts/LNR_SIZING-CHART_EN.pdf";
-    openPdf(chartPath);
+    openPdf(getLinerSizingChartPath(i18n.language));
   };
 
   const handleOpenCatalog = () => {

@@ -1,8 +1,15 @@
-export function getSizingChartPaths({ pathname, product, suspension, underlaySeal }) {
+export function getLinerSizingChartPath(language) {
+  return language?.startsWith("fr")
+    ? "/Sizing Charts/LNR_SIZING-CHART_FR.pdf"
+    : "/Sizing Charts/LNR_SIZING-CHART_EN.pdf";
+}
+
+export function getSizingChartPaths({ pathname, product, suspension, underlaySeal, language }) {
   const pdfs = {
     overlayTT: "/Sizing Charts/OVTT_SIZING-CHART_EN.pdf",
     overlayTF: "/Sizing Charts/OVTF_SIZING-CHART_EN.pdf",
     underlayTT: "/Sizing Charts/UDTT_SIZING-CHART_EN.pdf",
+    liner: getLinerSizingChartPath(language),
   };
 
   if (product === "Overlay") {

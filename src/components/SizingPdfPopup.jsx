@@ -7,7 +7,7 @@ import { useLocation } from "react-router-dom";
 import { getSizingChartPaths } from "../data/sizingCharts";
 
 export default function SizingPdfPopup({ onClose }) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
   const { pathname } = useLocation();
 
   // Close on Escape
@@ -26,7 +26,7 @@ export default function SizingPdfPopup({ onClose }) {
     <button
       type="button"
       onClick={() => openPdf(url)}
-      className="group flex items-center gap-1 text-sm underline underline-offset-4 decoration-[1px] cursor-pointer hover:font-bold"
+      className="group flex items-center gap-1 text-base underline underline-offset-4 decoration-[1px] cursor-pointer hover:font-bold"
     >
       <span
         data-label={label}
@@ -34,15 +34,21 @@ export default function SizingPdfPopup({ onClose }) {
       >
         {label}
       </span>
-      <RedirectIcon className="h-3 w-4" />
+      <RedirectIcon className="h-4 w-5" />
     </button>
   );
 
+  const product = localStorage.getItem("product");
+  const showLiner = pathname === "/sizing/liner" ||
+    pathname.startsWith("/sizing/liner/") ||
+    (pathname === "/sizing/amputation" && product === "Liner");
+
   const pdfs = getSizingChartPaths({
     pathname,
-    product: localStorage.getItem("product"),
+    product,
     suspension: localStorage.getItem("suspension"),
     underlaySeal: localStorage.getItem("underlay_seal"),
+    language: i18n.language,
   });
 
   return (
@@ -78,17 +84,16 @@ export default function SizingPdfPopup({ onClose }) {
               {t("cta.sizingsPopup")}
             </p>
 
-            {/* Overlay */}
-            <p className="text-xl mt-3 font-semibold">Overlay</p>
-            <div className="space-y-1 flex flex-col items-center">
+            <div className="mt-3 space-y-1 flex flex-col items-center">
               <LinkRow label="Overlay TT" url={pdfs.overlayTT} />
               <LinkRow label="Overlay TF" url={pdfs.overlayTF} />
             </div>
 
-            {/* Underlay */}
-            <p className="text-xl mt-3 font-semibold">Underlay</p>
-            <div className="space-y-1 flex flex-col items-center">
+            <div className="mt-3 space-y-3 flex flex-col items-center">
               <LinkRow label="Underlay TT" url={pdfs.underlayTT} />
+              {showLiner && (
+                <LinkRow label="Liner" url={pdfs.liner} />
+              )}
             </div>
           </div>
         </PageTransitionWrapper>
