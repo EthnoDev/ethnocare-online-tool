@@ -32,7 +32,7 @@ export default function Distributors() {
     .sort((a, b) => a.label.localeCompare(b.label, i18n.language));
 
   return (
-    <PageWrapper showBack={true} backTo="/distributors/region" code={true}>
+    <PageWrapper showBack={true} backTo="/distributors/region" code={product === "underlay" ? "underlay" : product === "overlay"}>
       <div className="w-full max-w-sm">
         <h1 className="text-3xl font-bold text-center text-slate-900 leading-tight">
           {t("distributors.title")}

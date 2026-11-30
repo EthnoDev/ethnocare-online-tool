@@ -43,7 +43,7 @@ export default function DistributorsRegionSelection() {
     <PageWrapper
       showBack={true}
       backTo="/distributors/product"
-      code={true}
+      code={product === "underlay" ? "underlay" : product === "overlay"}
       currentStep={2}
     >
       <div className="w-full max-w-sm">
