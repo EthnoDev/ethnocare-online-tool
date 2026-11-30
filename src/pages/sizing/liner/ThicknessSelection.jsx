@@ -212,7 +212,6 @@ export default function ThicknessSelection() {
       showBack={true}
       backTo="/sizing/liner/suspension"
       currentStep={5}
-      code={true}
     >
       <div className="w-full max-w-sm">
         {/* 1. Title */}

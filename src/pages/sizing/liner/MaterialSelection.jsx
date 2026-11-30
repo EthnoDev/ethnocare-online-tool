@@ -104,7 +104,6 @@ export default function MaterialSelection() {
       showBack={true}
       backTo="/sizing/liner/activity"
       currentStep={2}
-      code={true}
     >
       <div className="w-full max-w-sm">
         {/* 1. Title */}

@@ -75,7 +75,6 @@ export default function SuspensionSelection() {
       showBack={true}
       backTo={backPath}
       currentStep={4}
-      code={true}
     >
       <div className="w-full max-w-sm">
         {/* 1. Title */}

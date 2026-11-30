@@ -51,7 +51,6 @@ export default function ActivityLevelSelection() {
       showBack={true} 
       backTo="/sizing/amputation"
       currentStep={1} 
-      code={true}
     >
       <div className="w-full max-w-sm">
         {/* 1. Title */}

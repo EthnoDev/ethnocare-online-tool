@@ -208,7 +208,6 @@ export default function SizeLiner() {
     <PageWrapper 
       showBack 
       backTo="/sizing/liner/thickness" 
-      code={true}
     >
       <div className="w-full max-w-sm text-center">
         {/* 1. Title */}
