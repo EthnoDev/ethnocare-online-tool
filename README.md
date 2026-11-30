@@ -24,9 +24,10 @@ documents.
   locking/lanyard/cushion/sleeve; Overlay TF VAC for single/multi-seal or PIN for
   locking/lanyard/cushion; and Underlay OPEN or CLOSED for the selected seal.
   Other product links remain generic. The Liner link appears on Liner sizing
-  pages and on the amputation page when Liner is selected; its chart is in French
-  when French is selected and in English otherwise. The other charts are English
-  PDFs.
+  pages and on the amputation page when Liner is selected. Before material
+  selection it opens the complete Liner chart; afterward it opens the Gel, S30,
+  or S40 chart (TT or TF for S40). Liner charts are in French when French is
+  selected and in English otherwise. The other charts are English PDFs.
 
 ### Product assistance
 

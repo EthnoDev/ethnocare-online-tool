@@ -180,7 +180,7 @@ export default function SizeLiner() {
 
   /** ---------- Dynamic PDF Handlers ---------- */
   const handleOpenSizingChart = () => {
-    openPdf(getLinerSizingChartPath(i18n.language));
+    openPdf(getLinerSizingChartPath(i18n.language, linerMaterial, localStorage.getItem("amputation")));
   };
 
   const handleOpenCatalog = () => {

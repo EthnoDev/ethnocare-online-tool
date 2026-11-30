@@ -49,6 +49,8 @@ export default function SizingPdfPopup({ onClose }) {
     suspension: localStorage.getItem("suspension"),
     underlaySeal: localStorage.getItem("underlay_seal"),
     language: i18n.language,
+    linerMaterial: localStorage.getItem("liner_material"),
+    amputation: localStorage.getItem("amputation"),
   });
 
   return (
