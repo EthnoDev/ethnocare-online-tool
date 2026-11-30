@@ -48,6 +48,9 @@ documents.
 - Links to Ethnocare's external FAQ.
 - Vercel Analytics page views and custom events for flow starts, selections,
   completions, and other interactions.
+- `PageWrapper` accepts `code={true}` for the Overlay reimbursement banner or
+  `code="underlay"` for the Underlay reimbursement banner; omit it to hide the
+  banner.
 
 ## Technology
 
