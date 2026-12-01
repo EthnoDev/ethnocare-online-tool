@@ -51,9 +51,11 @@ documents.
   failure dates. The last four return reasons show an additional-comments field.
   A product must be selected before choosing a return reason; available reasons
   depend on the product, and an incompatible selection is cleared when the
-  product changes.
+  product changes. Liner products show an optional sizing-chart checkbox with a
+  link to the French or English chart; its selection is not yet included in the
+  saved answers.
   The date fields use MM/DD/YYYY. Confirm validates the product, the initial
-  fit date for fitted Overlay and Underlay TT products, the return reason, and
+  fit date for fitted products, the return reason, and
   any required additional comments, in that order. Fitted Overlay products at
   seven calendar months and fitted Underlay TT products at 60 days show a
   warranty notice without saving. Otherwise, confirmed answers are saved in

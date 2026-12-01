@@ -1,5 +1,5 @@
 export function getWarrantyStatus({ product, neverFitted, fitDate, today = new Date() }) {
-  if (neverFitted || !["Overlay TT", "Overlay TF", "Underlay TT"].includes(product)) {
+  if (neverFitted || !["Overlay TT", "Overlay TF", "Underlay TT", "Liner TT", "Liner TF"].includes(product)) {
     return "not-applicable";
   }
 
@@ -27,6 +27,8 @@ export function getWarrantyStatus({ product, neverFitted, fitDate, today = new D
   ) {
     return "invalid-date";
   }
+
+  if (product === "Liner TT" || product === "Liner TF") return "not-applicable";
 
   const expiry = new Date(fitted);
   if (product === "Underlay TT") {

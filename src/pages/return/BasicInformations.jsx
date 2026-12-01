@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import PageWrapper from "../../components/PageWrapper";
 import PageTransitionWrapper from "../../components/PageTransitionWrapper";
 import SelectableOption from "../../components/SelectableOption";
 import XIcon from "../../assets/x.svg";
 import { getWarrantyStatus } from "../../data/warranty";
+import { getLinerSizingChartPath } from "../../data/sizingCharts";
 
 const products = ["Overlay TT", "Overlay TF", "Underlay TT", "Liner TT", "Liner TF"];
 const returnReasons = [
@@ -27,6 +28,35 @@ const formatFitDate = (digits) =>
   [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4, 8)]
     .filter(Boolean)
     .join("/");
+
+function CheckboxLine({ label, checked, onChange, className }) {
+  const labelId = useId();
+
+  return (
+    <div className={`${className} inline-flex items-center gap-2 text-sm`}>
+      <label className="inline-flex cursor-pointer items-center gap-2">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={(event) => onChange(event.target.checked)}
+          aria-labelledby={labelId}
+          className="peer sr-only"
+        />
+        <span
+          aria-hidden="true"
+          className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#090C41] peer-focus-visible:ring-offset-2 ${
+            checked ? "border-[#090C41] bg-[#090C41] text-white" : "border-black bg-white"
+          }`}
+        >
+          <svg viewBox="0 0 24 24" className={`h-3 w-3 ${checked ? "opacity-100" : "opacity-0"}`}>
+            <path d="M5 12.5l4 4L19 7.5" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      </label>
+      <span id={labelId}>{label}</span>
+    </div>
+  );
+}
 
 function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFittedChange, date, onDateChange, error }) {
   const dateInputRef = useRef(null);
@@ -94,25 +124,12 @@ function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFitte
           {error}
         </p>
       )}
-      <label className="mt-1 inline-flex cursor-pointer items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={neverFitted}
-          onChange={(event) => onNeverFittedChange(event.target.checked)}
-          className="peer sr-only"
-        />
-        <span
-          aria-hidden="true"
-          className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#090C41] peer-focus-visible:ring-offset-2 ${
-            neverFitted ? "border-[#090C41] bg-[#090C41] text-white" : "border-black bg-white"
-          }`}
-        >
-          <svg viewBox="0 0 24 24" className={`h-3 w-3 ${neverFitted ? "opacity-100" : "opacity-0"}`}>
-            <path d="M5 12.5l4 4L19 7.5" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
-        <span>{checkboxLabel}</span>
-      </label>
+      <CheckboxLine
+        className="mt-1"
+        label={checkboxLabel}
+        checked={neverFitted}
+        onChange={onNeverFittedChange}
+      />
     </section>
   );
 }
@@ -303,12 +320,13 @@ function DropdownSection({ id, title, placeholder, options, value, onChange, cla
 }
 
 export default function BasicInformations() {
-  const { t } = useTranslation(["pages", "common"]);
+  const { t, i18n } = useTranslation(["pages", "common"]);
   const [product, setProduct] = useState("");
   const [productError, setProductError] = useState(false);
   const [reason, setReason] = useState("");
   const [reasonError, setReasonError] = useState(false);
   const [neverFitted, setNeverFitted] = useState(false);
+  const [linerSizingChartUsed, setLinerSizingChartUsed] = useState(false);
   const [initialFitDate, setInitialFitDate] = useState("");
   const [failureDate, setFailureDate] = useState("");
   const [initialFitDateError, setInitialFitDateError] = useState(false);
@@ -383,6 +401,29 @@ export default function BasicInformations() {
           error={productError ? t("basicInformationsReturn.productRequired") : ""}
           className="mt-8"
         />
+        {(product === "Liner TT" || product === "Liner TF") && (
+          <CheckboxLine
+            className="mt-2"
+            label={
+              <Trans
+                ns="pages"
+                i18nKey="basicInformationsReturn.linerSizingChartUsed"
+                components={{
+                  underline: (
+                    <a
+                      href={getLinerSizingChartPath(i18n.language)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cursor-pointer underline hover:font-bold focus-visible:font-bold"
+                    />
+                  ),
+                }}
+              />
+            }
+            checked={linerSizingChartUsed}
+            onChange={setLinerSizingChartUsed}
+          />
+        )}
         <DateSection
           id="return-initial-fit-date"
           title={t("basicInformationsReturn.initialFitDate")}
