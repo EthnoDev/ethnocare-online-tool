@@ -334,6 +334,7 @@ export default function BasicInformations() {
   const [additionalCommentsError, setAdditionalCommentsError] = useState(false);
   const [warrantyPopupOpen, setWarrantyPopupOpen] = useState(false);
   const [saveError, setSaveError] = useState(false);
+  const isLiner = product === "Liner TT" || product === "Liner TF";
 
   const handleConfirm = () => {
     setSaveError(false);
@@ -365,6 +366,7 @@ export default function BasicInformations() {
         failure_date: neverFitted ? "N/A" : failureDate,
         return_reason: reason,
         comments: reasonsWithAdditionalComments.includes(reason) ? additionalComments : "",
+        ...(isLiner && { liner_sizing_used: linerSizingChartUsed ? "yes" : "no" }),
       }));
     } catch (error) {
       if (!(error instanceof DOMException) || !["SecurityError", "QuotaExceededError"].includes(error.name)) {
@@ -401,7 +403,7 @@ export default function BasicInformations() {
           error={productError ? t("basicInformationsReturn.productRequired") : ""}
           className="mt-8"
         />
-        {(product === "Liner TT" || product === "Liner TF") && (
+        {isLiner && (
           <CheckboxLine
             className="mt-2"
             label={

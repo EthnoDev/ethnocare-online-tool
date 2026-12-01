@@ -52,8 +52,8 @@ documents.
   A product must be selected before choosing a return reason; available reasons
   depend on the product, and an incompatible selection is cleared when the
   product changes. Liner products show an optional sizing-chart checkbox with a
-  link to the French or English chart; its selection is not yet included in the
-  saved answers.
+  link to the French or English chart. Confirmed Liner answers include
+  `liner_sizing_used` as `"yes"` or `"no"`.
   The date fields use MM/DD/YYYY. Confirm validates the product, the initial
   fit date for fitted products, the return reason, and
   any required additional comments, in that order. Fitted Overlay products at
