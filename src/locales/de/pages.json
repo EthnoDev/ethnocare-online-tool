@@ -50,6 +50,15 @@
     "note": "*Falls nicht, probieren Sie unser Unterstützungstool aus, um zu sehen, ob es eine Lösung bieten kann, bevor Sie mit der Rückgabe fortfahren."
   },
 
+  "productInformationsOverlayReturn": {
+    "title": "Produktinformationen"
+  },
+  "productInformationsUnderlayReturn": {
+    "title": "Produktinformationen"
+  },
+  "productInformationsLinerReturn": {
+    "title": "Produktinformationen"
+  },
   "basicInformationsReturn": {
     "title": "Grundinformationen",
     "description": "Füllen Sie die Rückgabeinformationen aus",

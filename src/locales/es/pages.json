@@ -50,6 +50,15 @@
     "note": "*Si no, pruebe nuestra herramienta de asistencia para ver si puede ofrecerle una solución antes de continuar con la devolución."
   },
 
+  "productInformationsOverlayReturn": {
+    "title": "Información del producto"
+  },
+  "productInformationsUnderlayReturn": {
+    "title": "Información del producto"
+  },
+  "productInformationsLinerReturn": {
+    "title": "Información del producto"
+  },
   "basicInformationsReturn": {
     "title": "Información básica",
     "description": "Complete la información de devolución",

@@ -63,6 +63,9 @@ import AssistancePumpMaintenance from "./pages/assistance/problems/AirLoss/PumpM
 import AssistanceReturn from "./pages/assistance/problems/AirLoss/Return";
 import ReturnAssistanceTool from "./pages/return/AssistanceTool";
 import ReturnBasicInformations from "./pages/return/BasicInformations";
+import ProductInformationOverlay from "./pages/return/overlay/ProductInformations";
+import ProductInformationUnderlay from "./pages/return/underlay/ProductInformations";
+import ProductInformationLiner from "./pages/return/liner/ProductInformations";
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -72,6 +75,9 @@ function AnimatedRoutes() {
         <Route path="/" element={<MainWelcome />} />
         <Route path="/return" element={<ReturnAssistanceTool />} />
         <Route path="/return/basic-information" element={<ReturnBasicInformations />} />
+        <Route path="/return/overlay/product-information" element={<ProductInformationOverlay />} />
+        <Route path="/return/underlay/product-information" element={<ProductInformationUnderlay />} />
+        <Route path="/return/liner/product-information" element={<ProductInformationLiner />} />
         <Route path="/distributors" element={<Navigate to="/distributors/product" replace />} />
         <Route path="/distributors/amputation" element={<Navigate to="/distributors/product" replace />} />
         <Route path="/distributors/product" element={<DistributorsProductSelection />} />

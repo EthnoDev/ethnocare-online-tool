@@ -45,6 +45,15 @@
     "option2": "No, let's try",
     "note": "*If not, try using our assistance tool to see if it can provide a solution before proceeding with the return."
   },
+  "productInformationsOverlayReturn": {
+    "title": "Product Informations"
+  },
+  "productInformationsUnderlayReturn": {
+    "title": "Product Informations"
+  },
+  "productInformationsLinerReturn": {
+    "title": "Product Informations"
+  },
   "basicInformationsReturn": {
     "title": "Basic Informations",
     "description": "Fill out the return information",

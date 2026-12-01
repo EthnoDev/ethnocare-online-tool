@@ -50,6 +50,15 @@
     "note": "*Si ce n'est pas le cas, essayez notre outil d'assistance pour voir s'il peut vous proposer une solution avant de poursuivre le retour."
   },
 
+  "productInformationsOverlayReturn": {
+    "title": "Informations sur le produit"
+  },
+  "productInformationsUnderlayReturn": {
+    "title": "Informations sur le produit"
+  },
+  "productInformationsLinerReturn": {
+    "title": "Informations sur le produit"
+  },
   "basicInformationsReturn": {
     "title": "Informations de base",
     "description": "Remplissez les informations de retour",

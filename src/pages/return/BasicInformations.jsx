@@ -1,13 +1,20 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import PageWrapper from "../../components/PageWrapper";
 import PageTransitionWrapper from "../../components/PageTransitionWrapper";
 import SelectableOption from "../../components/SelectableOption";
 import XIcon from "../../assets/x.svg";
 import { getWarrantyStatus } from "../../data/warranty";
 import { getLinerSizingChartPath } from "../../data/sizingCharts";
-
-const products = ["Overlay TT", "Overlay TF", "Underlay TT", "Liner TT", "Liner TF"];
+const productRoutes = {
+  "Overlay TT": "/return/overlay/product-information",
+  "Overlay TF": "/return/overlay/product-information",
+  "Underlay TT": "/return/underlay/product-information",
+  "Liner TT": "/return/liner/product-information",
+  "Liner TF": "/return/liner/product-information",
+};
+const products = Object.keys(productRoutes);
 const returnReasons = [
   "airLeak", "badFit", "fabricTear", "tornHandle", "bladderBulge",
   "incorrectProduct", "orderError", "trialReturn", "other",
@@ -321,6 +328,7 @@ function DropdownSection({ id, title, placeholder, options, value, onChange, cla
 
 export default function BasicInformations() {
   const { t, i18n } = useTranslation(["pages", "common"]);
+  const navigate = useNavigate();
   const [product, setProduct] = useState("");
   const [productError, setProductError] = useState(false);
   const [reason, setReason] = useState("");
@@ -334,9 +342,14 @@ export default function BasicInformations() {
   const [additionalCommentsError, setAdditionalCommentsError] = useState(false);
   const [warrantyPopupOpen, setWarrantyPopupOpen] = useState(false);
   const [saveError, setSaveError] = useState(false);
+  const [isContinuing, setIsContinuing] = useState(false);
+  const navigationTimerRef = useRef(null);
   const isLiner = product === "Liner TT" || product === "Liner TF";
 
+  useEffect(() => () => clearTimeout(navigationTimerRef.current), []);
+
   const handleConfirm = () => {
+    if (isContinuing) return;
     setSaveError(false);
     const productMissing = !product;
     setProductError(productMissing);
@@ -373,11 +386,14 @@ export default function BasicInformations() {
         throw error;
       }
       setSaveError(true);
+      return;
     }
+    setIsContinuing(true);
+    navigationTimerRef.current = setTimeout(() => navigate(productRoutes[product]), 200);
   };
 
   return (
-    <PageWrapper showBack={true} backTo="/return" code={true}>
+    <PageWrapper showBack={true} backTo="/return">
       <div className="w-full max-w-sm">
         <h1 className="text-3xl font-bold text-center text-slate-900 leading-tight">
           {t("basicInformationsReturn.title")}
@@ -514,7 +530,7 @@ export default function BasicInformations() {
           </section>
         )}
         <div className="mt-10" />
-        <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
+        <SelectableOption label={t("common:cta.confirm")} selected={isContinuing} onClick={handleConfirm} />
         {saveError && (
           <p className="mt-2 text-center text-sm text-red-600 font-sans" role="alert">
             {t("basicInformationsReturn.saveError")}
