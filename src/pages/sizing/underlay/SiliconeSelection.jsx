@@ -31,7 +31,7 @@ export default function SiliconeSelection() {
       backTo="/sizing/underlay/circumference" 
       currentStep={4} 
       totalSteps={5} 
-      code={true}
+      code="underlay"
     >
       <div className="w-full max-w-sm flex flex-col items-center">
         {/* 1. Title */}

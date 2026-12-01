@@ -116,7 +116,7 @@ export default function SuspensionSelection() {
       backTo="/sizing/amputation"
       currentStep={isUnderlay ? null : 1} 
       totalSteps={isUnderlay ? null : 5} 
-      code={true}
+      code={isUnderlay ? "underlay" : true}
     >
       <div className="w-full max-w-sm">
         <h1 className="text-3xl font-bold text-center text-slate-900 leading-tight">

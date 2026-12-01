@@ -1,8 +1,28 @@
-export function getSizingChartPaths({ pathname, product, suspension, underlaySeal }) {
+export function getLinerSizingChartPath(language, material, amputation) {
+  const lang = language?.startsWith("fr") ? "FR" : "EN";
+  const amp = (amputation || "").toLowerCase();
+  let chart = "";
+
+  if (material === "gel") chart = "-GEL";
+  else if (material === "s30") chart = "-S30";
+  else if (material === "s40") {
+    if (amp === "transtibial" || amp === "tt") chart = "-S40TT";
+    else if (amp === "transfemoral" || amp === "tf") chart = "-S40TF";
+  }
+
+  return `/Sizing Charts/LNR_SIZING-CHART${chart}_${lang}.pdf`;
+}
+
+export function getSizingChartPaths({ pathname, product, suspension, underlaySeal, language, linerMaterial, amputation }) {
+  const linerMaterialSelected = product === "Liner" &&
+    pathname.startsWith("/sizing/liner/") &&
+    pathname !== "/sizing/liner/activity" &&
+    pathname !== "/sizing/liner/material";
   const pdfs = {
     overlayTT: "/Sizing Charts/OVTT_SIZING-CHART_EN.pdf",
     overlayTF: "/Sizing Charts/OVTF_SIZING-CHART_EN.pdf",
     underlayTT: "/Sizing Charts/UDTT_SIZING-CHART_EN.pdf",
+    liner: getLinerSizingChartPath(language, linerMaterialSelected ? linerMaterial : null, amputation),
   };
 
   if (product === "Overlay") {

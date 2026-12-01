@@ -42,7 +42,6 @@ export default function Circumference() {
       showBack={true}
       backTo="/sizing/liner/material"
       currentStep={3}
-      code={true}
     >
       <div className="w-full max-w-sm">
         {/* 1. Title */}

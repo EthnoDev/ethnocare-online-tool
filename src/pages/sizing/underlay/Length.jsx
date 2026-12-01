@@ -33,7 +33,7 @@ export default function Length() {
       showBack={true} 
       backTo={backTo} 
       currentStep={seal === "closed-seal" ? 3 : 4} 
-      code={true}
+      code="underlay"
     >
       <div className="w-full max-w-sm flex flex-col items-center">
         {/* 1. Title */}

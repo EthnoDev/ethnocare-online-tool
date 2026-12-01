@@ -3,8 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
+import LinerAvailabilityNotice from "../../../components/LinerAvailabilityNotice";
 import RedirectIcon from "../../../components/RedirectIcon";
 import { trackSizingCompleted } from "../../../components/trackSizingCompleted";
+import { getLinerSizingChartPath } from "../../../data/sizingCharts";
 
 // Product Assets
 import cushionGelLinerImg from "../../../assets/products/cushionGelLiner.png";
@@ -179,11 +181,7 @@ export default function SizeLiner() {
 
   /** ---------- Dynamic PDF Handlers ---------- */
   const handleOpenSizingChart = () => {
-    const isFrench = i18n.language?.startsWith("fr");
-    const chartPath = isFrench
-      ? "/Sizing Charts/LNR_SIZING-CHART_FR.pdf"
-      : "/Sizing Charts/LNR_SIZING-CHART_EN.pdf";
-    openPdf(chartPath);
+    openPdf(getLinerSizingChartPath(i18n.language, linerMaterial, localStorage.getItem("amputation")));
   };
 
   const handleOpenCatalog = () => {
@@ -208,7 +206,6 @@ export default function SizeLiner() {
     <PageWrapper 
       showBack 
       backTo="/sizing/liner/thickness" 
-      code={true}
     >
       <div className="w-full max-w-sm text-center">
         {/* 1. Title */}
@@ -222,6 +219,9 @@ export default function SizeLiner() {
           <p className="text-xl font-medium text-slate-900 font-sans">
             {t("LinerSizing.length")} {lengthRaw} {lengthUnit}
           </p>
+          <div className="mt-2 w-full flex justify-center">
+            <LinerAvailabilityNotice />
+          </div>
         </div>
 
         {/* 3. Product Summary Card */}

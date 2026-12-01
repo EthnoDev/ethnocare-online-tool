@@ -41,7 +41,8 @@ export default function SizingAmputationSelection() {
   const tfImage = i18n.language === "fr" ? TF_FR : TF;
   const language = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
   const tfSoonImage = tfSoonImages[language] || TF_SOON;
-  const isUnderlay = localStorage.getItem("product") === "Underlay";
+  const product = localStorage.getItem("product");
+  const isUnderlay = product === "Underlay";
 
   const handleSelect = (type) => {
     if (selected) return;
@@ -59,7 +60,7 @@ export default function SizingAmputationSelection() {
   };
 
   return (
-    <PageWrapper showBack={true} backTo="/sizing/product" code={true}>
+    <PageWrapper showBack={true} backTo="/sizing/product" code={isUnderlay ? "underlay" : product !== "Liner"}>
       <div className="w-full max-w-sm">
         <h1 className="text-3xl font-bold text-center text-slate-900 leading-tight">
           {t("amputationSizing.title")}

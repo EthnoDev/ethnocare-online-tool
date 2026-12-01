@@ -34,7 +34,6 @@ export default function DistributorsProductSelection() {
     <PageWrapper
       showBack={true}
       backTo="/"
-      code={true}
       currentStep={1}
     >
       <div className="w-full max-w-sm">

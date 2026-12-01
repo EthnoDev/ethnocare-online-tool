@@ -88,7 +88,7 @@ export default function PageWrapper({
     >
       {code && (
         <div className="-mx-6 w-screen bg-black text-white text-center font-sans font-semibold py-2">
-          {t("cta.header")}
+          {t(code === "underlay" ? "cta.underlayHeader" : "cta.header")}
         </div>
       )}
 

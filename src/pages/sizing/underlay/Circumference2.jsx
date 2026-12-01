@@ -27,7 +27,7 @@ export default function Circumference2() {
       showBack={true} 
       backTo="/sizing/underlay/circumference" 
       currentStep={3} 
-      code={true}
+      code="underlay"
     >
       <div className="w-full max-w-sm">
         {/* 1. Title */}
