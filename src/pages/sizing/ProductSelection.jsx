@@ -2,6 +2,7 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import PageWrapper from "../../components/PageWrapper";
+import LinerAvailabilityNotice from "../../components/LinerAvailabilityNotice";
 import { useTranslation } from "react-i18next";
 import { trackProductSelected } from "../../components/trackProductSelected";
 import { trackSizingStarted } from "../../components/trackSizingStarted";
@@ -65,20 +66,20 @@ export default function ProductSelection() {
           </button>
 
           {/* Liner - Always Shown */}
-          <button
-            type="button"
-            onClick={() => handleSelect("Liner")}
-            className="cursor-pointer focus:outline-none"
-          >
-            <img
-              src={LinerImg}
-              alt="Liner"
-              className="w-70 h-auto object-contain transition-opacity hover:opacity-70"
-            />
-            <span className="mt-2 block text-center text-sm text-slate-600">
-              {t("common:products.linerAvailability")}
-            </span>
-          </button>
+          <div className="w-full flex flex-col items-center gap-3">
+            <button
+              type="button"
+              onClick={() => handleSelect("Liner")}
+              className="cursor-pointer focus:outline-none"
+            >
+              <img
+                src={LinerImg}
+                alt="Liner"
+                className="w-70 h-auto object-contain transition-opacity hover:opacity-70"
+              />
+            </button>
+            <LinerAvailabilityNotice />
+          </div>
         </div>
       </div>
 

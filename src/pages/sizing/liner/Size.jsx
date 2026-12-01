@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
+import LinerAvailabilityNotice from "../../../components/LinerAvailabilityNotice";
 import RedirectIcon from "../../../components/RedirectIcon";
 import { trackSizingCompleted } from "../../../components/trackSizingCompleted";
 import { getLinerSizingChartPath } from "../../../data/sizingCharts";
@@ -218,6 +219,9 @@ export default function SizeLiner() {
           <p className="text-xl font-medium text-slate-900 font-sans">
             {t("LinerSizing.length")} {lengthRaw} {lengthUnit}
           </p>
+          <div className="mt-2 w-full flex justify-center">
+            <LinerAvailabilityNotice />
+          </div>
         </div>
 
         {/* 3. Product Summary Card */}
