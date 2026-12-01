@@ -71,6 +71,7 @@
     "warrantyTitle": "Hors garantie",
     "warrantyDescription": "Il semble que votre produit ne soit plus sous garantie. Veuillez nous contacter à <bold>Clinics@ethnocare.ca</bold> si vous avez besoin de plus d'informations.",
     "warrantyClose": "Fermer",
+    "saveError": "Vos réponses n'ont pas pu être enregistrées. Veuillez réessayer.",
     "returnReasons": {
       "airLeak": "Fuite d'air",
       "badFit": "Mauvais ajustement",

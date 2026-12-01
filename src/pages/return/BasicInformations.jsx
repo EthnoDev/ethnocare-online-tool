@@ -306,8 +306,10 @@ export default function BasicInformations() {
   const [additionalComments, setAdditionalComments] = useState("");
   const [additionalCommentsError, setAdditionalCommentsError] = useState(false);
   const [warrantyPopupOpen, setWarrantyPopupOpen] = useState(false);
+  const [saveError, setSaveError] = useState(false);
 
   const handleConfirm = () => {
+    setSaveError(false);
     const productMissing = !product;
     setProductError(productMissing);
     if (productMissing) return;
@@ -324,7 +326,25 @@ export default function BasicInformations() {
     setAdditionalCommentsError(commentsMissing);
     if (commentsMissing) return;
 
-    if (status === "out-of-warranty") setWarrantyPopupOpen(true);
+    if (status === "out-of-warranty") {
+      setWarrantyPopupOpen(true);
+      return;
+    }
+
+    try {
+      localStorage.setItem("return_answers", JSON.stringify({
+        product,
+        fit_date: neverFitted ? "N/A" : initialFitDate,
+        failure_date: neverFitted ? "N/A" : failureDate,
+        return_reason: reason,
+        comments: reasonsWithAdditionalComments.includes(reason) ? additionalComments : "",
+      }));
+    } catch (error) {
+      if (!(error instanceof DOMException) || !["SecurityError", "QuotaExceededError"].includes(error.name)) {
+        throw error;
+      }
+      setSaveError(true);
+    }
   };
 
   return (
@@ -439,6 +459,11 @@ export default function BasicInformations() {
         )}
         <div className="mt-10" />
         <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
+        {saveError && (
+          <p className="mt-2 text-center text-sm text-red-600 font-sans" role="alert">
+            {t("basicInformationsReturn.saveError")}
+          </p>
+        )}
       </div>
       {warrantyPopupOpen && <WarrantyPopup onClose={() => setWarrantyPopupOpen(false)} />}
     </PageWrapper>

@@ -66,6 +66,7 @@
     "warrantyTitle": "Out Of warranty",
     "warrantyDescription": "It seems that your product is outside of the warranty period. Please contact us at <bold>Clinics@ethnocare.ca</bold> if you need more information.",
     "warrantyClose": "Close",
+    "saveError": "Your answers could not be saved. Please try again.",
     "returnReasons": {
       "airLeak": "Air leak",
       "badFit": "Bad fit",

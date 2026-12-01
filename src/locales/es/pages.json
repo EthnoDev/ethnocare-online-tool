@@ -71,6 +71,7 @@
     "warrantyTitle": "Fuera de garantía",
     "warrantyDescription": "Parece que su producto está fuera del período de garantía. Contáctenos en <bold>Clinics@ethnocare.ca</bold> si necesita más información.",
     "warrantyClose": "Cerrar",
+    "saveError": "No se pudieron guardar sus respuestas. Inténtelo de nuevo.",
     "returnReasons": {
       "airLeak": "Fuga de aire",
       "badFit": "Mal ajuste",
