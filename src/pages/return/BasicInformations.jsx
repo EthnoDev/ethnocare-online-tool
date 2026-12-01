@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import PageWrapper from "../../components/PageWrapper";
+import PageTransitionWrapper from "../../components/PageTransitionWrapper";
 import SelectableOption from "../../components/SelectableOption";
+import XIcon from "../../assets/x.svg";
+import { getWarrantyStatus } from "../../data/warranty";
 
 const products = ["Overlay TT", "Overlay TF", "Underlay TT", "Liner TT", "Liner TF"];
 const returnReasons = [
@@ -16,8 +19,7 @@ const formatFitDate = (digits) =>
     .filter(Boolean)
     .join("/");
 
-function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFittedChange }) {
-  const [date, setDate] = useState("");
+function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFittedChange, date, onDateChange, error }) {
   const dateInputRef = useRef(null);
   const displayedDate = neverFitted ? "" : date;
   const placeholder = neverFitted ? "--/--/----" : fitDatePlaceholder;
@@ -38,7 +40,7 @@ function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFitte
       }
     }
 
-    setDate(formatFitDate(digits));
+    onDateChange(formatFitDate(digits));
     const cursorPosition = formatFitDate(digits.slice(0, cursorDigits)).length;
     requestAnimationFrame(() => {
       if (document.activeElement === input) input.setSelectionRange(cursorPosition, cursorPosition);
@@ -54,7 +56,7 @@ function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFitte
         {note}
       </p>
       <div
-        className={`mt-2 flex h-10 w-full items-center justify-center rounded-md border border-gray-200 bg-white px-4 text-base hover:border-black focus-within:border-transparent focus-within:hover:border-transparent focus-within:ring-2 focus-within:ring-[#090C41] ${neverFitted ? "cursor-not-allowed" : "cursor-text"}`}
+        className={`mt-2 flex h-10 w-full items-center justify-center rounded-md border bg-white px-4 text-base focus-within:border-transparent focus-within:hover:border-transparent focus-within:ring-2 ${error ? "border-red-400 focus-within:ring-red-400" : "border-gray-200 hover:border-black focus-within:ring-[#090C41]"} ${neverFitted ? "cursor-not-allowed" : "cursor-text"}`}
         onClick={() => dateInputRef.current?.focus()}
       >
         <div className="relative">
@@ -68,7 +70,8 @@ function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFitte
             type="text"
             inputMode="numeric"
             autoComplete="off"
-            aria-describedby={`${id}-note`}
+            aria-describedby={`${id}-note${error ? ` ${id}-error` : ""}`}
+            aria-invalid={!!error}
             placeholder={placeholder}
             value={displayedDate}
             disabled={neverFitted}
@@ -77,6 +80,11 @@ function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFitte
           />
         </div>
       </div>
+      {error && (
+        <p id={`${id}-error`} className="mt-2 text-left text-sm text-red-600 font-sans" role="alert" aria-live="polite">
+          {error}
+        </p>
+      )}
       <label className="mt-1 inline-flex cursor-pointer items-center gap-2 text-sm">
         <input
           type="checkbox"
@@ -97,6 +105,65 @@ function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFitte
         <span>{checkboxLabel}</span>
       </label>
     </section>
+  );
+}
+
+function WarrantyPopup({ onClose }) {
+  const { t } = useTranslation("pages");
+  const closeRef = useRef(null);
+  const popupRef = useRef(null);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement;
+    closeRef.current?.focus();
+    const onKey = (event) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "Tab") {
+        const buttons = popupRef.current.querySelectorAll("button:not(:disabled)");
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      previousFocus?.focus();
+    };
+  }, [onClose]);
+
+  return (
+    <>
+      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-10" onClick={onClose} />
+      <div className="fixed inset-0 flex items-center justify-center z-20 pointer-events-none px-4" role="dialog" aria-modal="true" aria-labelledby="warranty-title" aria-describedby="warranty-description">
+        <PageTransitionWrapper>
+          <div ref={popupRef} className="bg-white p-6 rounded-xl shadow-xl relative w-full max-w-xs text-center font-sans pointer-events-auto">
+            <button ref={closeRef} type="button" onClick={onClose} className="absolute top-4 right-4 w-5 h-5 cursor-pointer flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors" aria-label={t("basicInformationsReturn.warrantyClose")}>
+              <img src={XIcon} alt="" className="w-5 h-5" />
+            </button>
+            <h2 id="warranty-title" className="text-2xl font-bold mt-3 text-slate-900">
+              {t("basicInformationsReturn.warrantyTitle")}
+            </h2>
+            <p id="warranty-description" className="text-slate-600 text-sm leading-snug mt-3">
+              <Trans
+                ns="pages"
+                i18nKey="basicInformationsReturn.warrantyDescription"
+                components={{ bold: <strong className="font-bold" /> }}
+              />
+            </p>
+            <div className="mt-4">
+              <SelectableOption label={t("basicInformationsReturn.warrantyContactUs")} />
+            </div>
+          </div>
+        </PageTransitionWrapper>
+      </div>
+    </>
   );
 }
 
@@ -184,6 +251,7 @@ function DropdownSection({ id, title, placeholder, options, value, onChange, cla
           aria-expanded={isOpen}
           aria-controls={isOpen ? `${id}-options` : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
+          aria-invalid={!!error}
           onClick={() => isOpen ? setIsOpen(false) : openMenu()}
           className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-md border bg-white px-4 text-left text-base outline-none focus:border-transparent focus:ring-2 ${
             error ? "border-red-400 focus:ring-red-400" : "border-gray-200 hover:border-black focus:ring-[#090C41]"
@@ -242,14 +310,33 @@ export default function BasicInformations() {
   const [product, setProduct] = useState("");
   const [productError, setProductError] = useState(false);
   const [reason, setReason] = useState("");
+  const [reasonError, setReasonError] = useState(false);
   const [neverFitted, setNeverFitted] = useState(false);
+  const [initialFitDate, setInitialFitDate] = useState("");
+  const [failureDate, setFailureDate] = useState("");
+  const [initialFitDateError, setInitialFitDateError] = useState(false);
   const [additionalComments, setAdditionalComments] = useState("");
   const [additionalCommentsError, setAdditionalCommentsError] = useState(false);
+  const [warrantyPopupOpen, setWarrantyPopupOpen] = useState(false);
 
   const handleConfirm = () => {
-    setAdditionalCommentsError(
-      reasonsWithAdditionalComments.includes(reason) && !additionalComments.trim()
-    );
+    const productMissing = !product;
+    setProductError(productMissing);
+    if (productMissing) return;
+
+    const status = getWarrantyStatus({ product, neverFitted, fitDate: initialFitDate });
+    setInitialFitDateError(status === "invalid-date");
+    if (status === "invalid-date") return;
+
+    const reasonMissing = !reason;
+    setReasonError(reasonMissing);
+    if (reasonMissing) return;
+
+    const commentsMissing = reasonsWithAdditionalComments.includes(reason) && !additionalComments.trim();
+    setAdditionalCommentsError(commentsMissing);
+    if (commentsMissing) return;
+
+    if (status === "out-of-warranty") setWarrantyPopupOpen(true);
   };
 
   return (
@@ -270,6 +357,7 @@ export default function BasicInformations() {
           onChange={(value) => {
             setProduct(value);
             setProductError(false);
+            setInitialFitDateError(false);
           }}
           error={productError ? t("basicInformationsReturn.productRequired") : ""}
           className="mt-8"
@@ -280,7 +368,16 @@ export default function BasicInformations() {
           note={t("basicInformationsReturn.initialFitDateNote")}
           checkboxLabel={t("basicInformationsReturn.neverFitted")}
           neverFitted={neverFitted}
-          onNeverFittedChange={setNeverFitted}
+          onNeverFittedChange={(value) => {
+            setNeverFitted(value);
+            if (value) setInitialFitDateError(false);
+          }}
+          date={initialFitDate}
+          onDateChange={(value) => {
+            setInitialFitDate(value);
+            setInitialFitDateError(false);
+          }}
+          error={initialFitDateError ? t("basicInformationsReturn.initialFitDateInvalid") : ""}
         />
         <DateSection
           id="return-product-failure-date"
@@ -288,7 +385,12 @@ export default function BasicInformations() {
           note={t("basicInformationsReturn.initialFitDateNote")}
           checkboxLabel={t("basicInformationsReturn.neverFitted")}
           neverFitted={neverFitted}
-          onNeverFittedChange={setNeverFitted}
+          onNeverFittedChange={(value) => {
+            setNeverFitted(value);
+            if (value) setInitialFitDateError(false);
+          }}
+          date={failureDate}
+          onDateChange={setFailureDate}
         />
         <DropdownSection
           id="return-reason"
@@ -301,8 +403,10 @@ export default function BasicInformations() {
           value={reason}
           onChange={(value) => {
             setReason(value);
+            setReasonError(false);
             setAdditionalCommentsError(false);
           }}
+          error={reasonError ? t("basicInformationsReturn.reasonRequired") : ""}
           onRequestOpen={() => {
             if (!product) {
               setProductError(true);
@@ -348,6 +452,7 @@ export default function BasicInformations() {
         <div className="mt-10" />
         <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
       </div>
+      {warrantyPopupOpen && <WarrantyPopup onClose={() => setWarrantyPopupOpen(false)} />}
     </PageWrapper>
   );
 }

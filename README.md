@@ -50,8 +50,12 @@ documents.
   information page with product and return-reason selectors and initial-fit and
   failure dates. The last four return reasons show an additional-comments field.
   A product must be selected before choosing a return reason.
-  The date fields use MM/DD/YYYY; the confirm button is a placeholder, and
-  validation and the remaining return flow are not yet available.
+  The date fields use MM/DD/YYYY. Confirm validates the product, the initial
+  fit date for fitted Overlay and Underlay TT products, the return reason, and
+  any required additional comments, in that order. Fitted Overlay products at
+  seven calendar months and fitted Underlay TT products at 60 days show a
+  warranty notice. The notice's contact button does not have an action yet.
+  The remaining return flow is not yet available.
 
 ### Languages and supporting tools
 
