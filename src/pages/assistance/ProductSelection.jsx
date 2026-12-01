@@ -1,8 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import PageWrapper from "../../components/PageWrapper";
 import { useTranslation } from "react-i18next";
-import LinerPopup from "../../components/LinerRedirectionPopup";
 import { trackProductSelected } from "../../components/trackProductSelected";
 import { trackAssistanceStarted } from "../../components/trackAssistanceStarted";
 
@@ -14,7 +13,6 @@ import LinerImg from "../../assets/products/liner.png";
 export default function ProductSelection() {
   const navigate = useNavigate();
   const { t } = useTranslation("pages");
-  const [showLinerPopup, setShowLinerPopup] = useState(false);
 
   useEffect(() => {
     trackAssistanceStarted();
@@ -22,12 +20,6 @@ export default function ProductSelection() {
 
   const handleSelect = (productName) => {
     trackProductSelected(productName);
-    if (productName === "liner") {
-      localStorage.setItem("product", productName);
-      setShowLinerPopup(true);
-      return;
-    }
-
     // Save the selection to localStorage
     localStorage.setItem("product", productName);
 
@@ -35,11 +27,6 @@ export default function ProductSelection() {
     setTimeout(() => {
       navigate("/assistance/amputation");
     }, 200);
-  };
-
-  const handleConfirmLiner = () => {
-    setShowLinerPopup(false);
-    setTimeout(() => navigate("/assistance/amputation"), 200);
   };
 
   return (
@@ -103,12 +90,6 @@ export default function ProductSelection() {
         </div>
       </div>
 
-      {showLinerPopup && (
-        <LinerPopup
-          onClose={() => setShowLinerPopup(false)}
-          onConfirm={handleConfirmLiner}
-        />
-      )}
     </PageWrapper>
   );
 }

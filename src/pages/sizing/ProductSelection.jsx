@@ -1,9 +1,8 @@
 // src/pages/sizing/ProductSelection.jsx
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import PageWrapper from "../../components/PageWrapper";
 import { useTranslation } from "react-i18next";
-import LinerPopup from "../../components/LinerRedirectionPopup";
 import { trackProductSelected } from "../../components/trackProductSelected";
 import { trackSizingStarted } from "../../components/trackSizingStarted";
 
@@ -16,8 +15,6 @@ export default function ProductSelection() {
   const navigate = useNavigate();
   const { t } = useTranslation("pages");
 
-  const [showLinerPopup, setShowLinerPopup] = useState(false);
-
   useEffect(() => {
     trackSizingStarted();
   }, []);
@@ -26,16 +23,6 @@ export default function ProductSelection() {
     localStorage.setItem("product", product);
     trackProductSelected(product);
 
-    if (product === "Liner") {
-      setShowLinerPopup(true);
-      return;
-    }
-
-    setTimeout(() => navigate("/sizing/amputation"), 200);
-  };
-
-  const handleConfirmLiner = () => {
-    setShowLinerPopup(false);
     setTimeout(() => navigate("/sizing/amputation"), 200);
   };
 
@@ -95,13 +82,6 @@ export default function ProductSelection() {
         </div>
       </div>
 
-      {/* Liner Availability Notice Popup */}
-      {showLinerPopup && (
-        <LinerPopup
-          onClose={() => setShowLinerPopup(false)}
-          onConfirm={handleConfirmLiner}
-        />
-      )}
     </PageWrapper>
   );
 }
