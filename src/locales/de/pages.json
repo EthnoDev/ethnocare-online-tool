@@ -65,6 +65,7 @@
     "additionalComments": "Zusätzliche Anmerkungen:",
     "additionalCommentsPlaceholder": "Beispielnachricht...",
     "additionalCommentsDescription": "Bitte ergänzen Sie Anmerkungen, damit wir Ihr Anliegen besser verstehen können.",
+    "additionalCommentsRequired": "Bitte geben Sie zusätzliche Anmerkungen ein.",
     "returnReasons": {
       "airLeak": "Luftverlust",
       "badFit": "Schlechte Passform",

@@ -60,6 +60,7 @@
     "additionalComments": "Additional comments :",
     "additionalCommentsPlaceholder": "Example message...",
     "additionalCommentsDescription": "Please fill in additional comments to help us have a better understanding of the issue.",
+    "additionalCommentsRequired": "Please enter additional comments.",
     "returnReasons": {
       "airLeak": "Air leak",
       "badFit": "Bad fit",

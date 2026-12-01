@@ -65,6 +65,7 @@
     "additionalComments": "Commentaires supplémentaires :",
     "additionalCommentsPlaceholder": "Exemple de message...",
     "additionalCommentsDescription": "Veuillez ajouter des commentaires pour nous aider à mieux comprendre le problème.",
+    "additionalCommentsRequired": "Veuillez ajouter des commentaires supplémentaires.",
     "returnReasons": {
       "airLeak": "Fuite d'air",
       "badFit": "Mauvais ajustement",

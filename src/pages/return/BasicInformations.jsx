@@ -19,6 +19,8 @@ const formatFitDate = (digits) =>
 function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFittedChange }) {
   const [date, setDate] = useState("");
   const dateInputRef = useRef(null);
+  const displayedDate = neverFitted ? "" : date;
+  const placeholder = neverFitted ? "--/--/----" : fitDatePlaceholder;
 
   const handleDateChange = (event) => {
     const input = event.target;
@@ -52,13 +54,13 @@ function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFitte
         {note}
       </p>
       <div
-        className="mt-2 flex h-10 w-full cursor-text items-center justify-center rounded-md border border-gray-200 bg-white px-4 text-base hover:border-black focus-within:border-transparent focus-within:hover:border-transparent focus-within:ring-2 focus-within:ring-[#090C41]"
+        className={`mt-2 flex h-10 w-full items-center justify-center rounded-md border border-gray-200 bg-white px-4 text-base hover:border-black focus-within:border-transparent focus-within:hover:border-transparent focus-within:ring-2 focus-within:ring-[#090C41] ${neverFitted ? "cursor-not-allowed" : "cursor-text"}`}
         onClick={() => dateInputRef.current?.focus()}
       >
         <div className="relative">
           <span aria-hidden="true" className="pointer-events-none block whitespace-nowrap">
-            <span className="invisible">{date}</span>
-            <span className="text-gray-400">{fitDatePlaceholder.slice(date.length)}</span>
+            <span className="invisible">{displayedDate}</span>
+            <span className="text-gray-400">{placeholder.slice(displayedDate.length)}</span>
           </span>
           <input
             ref={dateInputRef}
@@ -67,8 +69,9 @@ function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFitte
             inputMode="numeric"
             autoComplete="off"
             aria-describedby={`${id}-note`}
-            placeholder={fitDatePlaceholder}
-            value={date}
+            placeholder={placeholder}
+            value={displayedDate}
+            disabled={neverFitted}
             onChange={handleDateChange}
             className="absolute inset-0 w-full bg-transparent text-left outline-none placeholder-transparent"
           />
@@ -241,6 +244,13 @@ export default function BasicInformations() {
   const [reason, setReason] = useState("");
   const [neverFitted, setNeverFitted] = useState(false);
   const [additionalComments, setAdditionalComments] = useState("");
+  const [additionalCommentsError, setAdditionalCommentsError] = useState(false);
+
+  const handleConfirm = () => {
+    setAdditionalCommentsError(
+      reasonsWithAdditionalComments.includes(reason) && !additionalComments.trim()
+    );
+  };
 
   return (
     <PageWrapper showBack={true} backTo="/return" code={true}>
@@ -289,7 +299,10 @@ export default function BasicInformations() {
             label: t(`basicInformationsReturn.returnReasons.${option}`),
           }))}
           value={reason}
-          onChange={setReason}
+          onChange={(value) => {
+            setReason(value);
+            setAdditionalCommentsError(false);
+          }}
           onRequestOpen={() => {
             if (!product) {
               setProductError(true);
@@ -312,16 +325,28 @@ export default function BasicInformations() {
               name="additionalComments"
               rows={5}
               aria-labelledby="return-additional-comments-label"
-              aria-describedby="return-additional-comments-description"
+              aria-describedby={`return-additional-comments-description${additionalCommentsError ? " return-additional-comments-error" : ""}`}
+              aria-required="true"
+              aria-invalid={additionalCommentsError}
               placeholder={t("basicInformationsReturn.additionalCommentsPlaceholder")}
               value={additionalComments}
-              onChange={(event) => setAdditionalComments(event.target.value)}
-              className="mt-2 block w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-base outline-none placeholder-gray-400 hover:border-black focus:border-transparent focus:ring-2 focus:ring-[#090C41]"
+              onChange={(event) => {
+                setAdditionalComments(event.target.value);
+                if (event.target.value.trim()) setAdditionalCommentsError(false);
+              }}
+              className={`mt-2 block w-full rounded-md border bg-white px-4 py-3 text-base outline-none placeholder-gray-400 focus:border-transparent focus:ring-2 ${
+                additionalCommentsError ? "border-red-400 focus:ring-red-400" : "border-gray-200 hover:border-black focus:ring-[#090C41]"
+              }`}
             />
+            {additionalCommentsError && (
+              <p id="return-additional-comments-error" className="mt-2 text-left text-sm text-red-600 font-sans" role="alert" aria-live="polite">
+                {t("basicInformationsReturn.additionalCommentsRequired")}
+              </p>
+            )}
           </section>
         )}
         <div className="mt-10" />
-        <SelectableOption label={t("common:cta.confirm")} />
+        <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
       </div>
     </PageWrapper>
   );
