@@ -111,7 +111,6 @@ function DateSection({ id, title, note, checkboxLabel, neverFitted, onNeverFitte
 function WarrantyPopup({ onClose }) {
   const { t } = useTranslation("pages");
   const closeRef = useRef(null);
-  const popupRef = useRef(null);
 
   useEffect(() => {
     const previousFocus = document.activeElement;
@@ -119,16 +118,8 @@ function WarrantyPopup({ onClose }) {
     const onKey = (event) => {
       if (event.key === "Escape") onClose();
       if (event.key === "Tab") {
-        const buttons = popupRef.current.querySelectorAll("button:not(:disabled)");
-        const first = buttons[0];
-        const last = buttons[buttons.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
+        event.preventDefault();
+        closeRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -143,7 +134,7 @@ function WarrantyPopup({ onClose }) {
       <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-10" onClick={onClose} />
       <div className="fixed inset-0 flex items-center justify-center z-20 pointer-events-none px-4" role="dialog" aria-modal="true" aria-labelledby="warranty-title" aria-describedby="warranty-description">
         <PageTransitionWrapper>
-          <div ref={popupRef} className="bg-white p-6 rounded-xl shadow-xl relative w-full max-w-xs text-center font-sans pointer-events-auto">
+          <div className="bg-white p-6 rounded-xl shadow-xl relative w-full max-w-xs text-center font-sans pointer-events-auto">
             <button ref={closeRef} type="button" onClick={onClose} className="absolute top-4 right-4 w-5 h-5 cursor-pointer flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors" aria-label={t("basicInformationsReturn.warrantyClose")}>
               <img src={XIcon} alt="" className="w-5 h-5" />
             </button>
@@ -157,9 +148,6 @@ function WarrantyPopup({ onClose }) {
                 components={{ bold: <strong className="font-bold" /> }}
               />
             </p>
-            <div className="mt-4">
-              <SelectableOption label={t("basicInformationsReturn.warrantyContactUs")} />
-            </div>
           </div>
         </PageTransitionWrapper>
       </div>

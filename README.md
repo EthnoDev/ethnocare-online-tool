@@ -54,7 +54,7 @@ documents.
   fit date for fitted Overlay and Underlay TT products, the return reason, and
   any required additional comments, in that order. Fitted Overlay products at
   seven calendar months and fitted Underlay TT products at 60 days show a
-  warranty notice. The notice's contact button does not have an action yet.
+  warranty notice.
   The remaining return flow is not yet available.
 
 ### Languages and supporting tools
