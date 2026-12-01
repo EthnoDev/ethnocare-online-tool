@@ -49,7 +49,9 @@ documents.
 - The Return section includes an assistance-tool question and a basic
   information page with product and return-reason selectors and initial-fit and
   failure dates. The last four return reasons show an additional-comments field.
-  A product must be selected before choosing a return reason.
+  A product must be selected before choosing a return reason; available reasons
+  depend on the product, and an incompatible selection is cleared when the
+  product changes.
   The date fields use MM/DD/YYYY. Confirm validates the product, the initial
   fit date for fitted Overlay and Underlay TT products, the return reason, and
   any required additional comments, in that order. Fitted Overlay products at

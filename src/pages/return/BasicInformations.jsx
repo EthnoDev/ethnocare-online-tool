@@ -11,6 +11,15 @@ const returnReasons = [
   "airLeak", "badFit", "fabricTear", "tornHandle", "bladderBulge",
   "incorrectProduct", "orderError", "trialReturn", "other",
 ];
+const linerReturnReasons = ["badFit", "incorrectProduct", "orderError", "trialReturn", "other"];
+const underlayReturnReasons = ["badFit", "fabricTear", "incorrectProduct", "orderError", "trialReturn", "other"];
+const returnReasonsByProduct = {
+  "Overlay TT": returnReasons,
+  "Overlay TF": returnReasons,
+  "Underlay TT": underlayReturnReasons,
+  "Liner TT": linerReturnReasons,
+  "Liner TF": linerReturnReasons,
+};
 const reasonsWithAdditionalComments = ["incorrectProduct", "orderError", "trialReturn", "other"];
 const fitDatePlaceholder = "MM/DD/YYYY";
 
@@ -366,6 +375,10 @@ export default function BasicInformations() {
             setProduct(value);
             setProductError(false);
             setInitialFitDateError(false);
+            if (!returnReasonsByProduct[value].includes(reason)) {
+              setReason("");
+              setAdditionalCommentsError(false);
+            }
           }}
           error={productError ? t("basicInformationsReturn.productRequired") : ""}
           className="mt-8"
@@ -404,7 +417,7 @@ export default function BasicInformations() {
           id="return-reason"
           title={t("basicInformationsReturn.reason")}
           placeholder={t("basicInformationsReturn.reasonPlaceholder")}
-          options={returnReasons.map((option) => ({
+          options={(returnReasonsByProduct[product] || []).map((option) => ({
             value: option,
             label: t(`basicInformationsReturn.returnReasons.${option}`),
           }))}
