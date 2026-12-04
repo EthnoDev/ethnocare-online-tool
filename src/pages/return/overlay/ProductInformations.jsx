@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
+import DropdownSection from "../../../components/DropdownSection";
 import OverlayImage from "../../../assets/productInfo/Overlay.png";
 
 export default function ProductInformationOverlay() {
   const { t } = useTranslation("pages");
+  const [productVersion, setProductVersion] = useState("");
 
   return (
     <PageWrapper showBack={true} backTo="/return/basic-information">
@@ -22,6 +25,18 @@ export default function ProductInformationOverlay() {
             className="w-70 h-auto object-contain rounded-xl"
           />
         </div>
+        <DropdownSection
+          id="overlay-product-version"
+          title={t("productInformationsOverlayReturn.versionTitle")}
+          placeholder={t("productInformationsOverlayReturn.versionPlaceholder")}
+          options={[
+            { value: "OV", label: t("productInformationsOverlayReturn.transtibial") },
+            { value: "OVTF", label: t("productInformationsOverlayReturn.transfemoral") },
+          ]}
+          value={productVersion}
+          onChange={setProductVersion}
+          className="mt-8"
+        />
       </div>
     </PageWrapper>
   );

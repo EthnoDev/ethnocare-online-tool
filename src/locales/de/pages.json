@@ -52,7 +52,11 @@
 
   "productInformationsOverlayReturn": {
     "title": "Produktinformationen",
-    "description": "Die angeforderten Informationen finden Sie, indem Sie das Produkt auf links drehen"
+    "description": "Die angeforderten Informationen finden Sie, indem Sie das Produkt auf links drehen",
+    "versionTitle": "Produktversion",
+    "versionPlaceholder": "OV (Transtibial), OVTF (Transfemoral)",
+    "transtibial": "Transtibial",
+    "transfemoral": "Transfemoral"
   },
   "productInformationsUnderlayReturn": {
     "title": "Produktinformationen",
