@@ -51,13 +51,16 @@
   },
 
   "productInformationsOverlayReturn": {
-    "title": "Informations sur le produit"
+    "title": "Informations sur le produit",
+    "description": "Vous pouvez accéder aux informations demandées en retournant le produit à l'envers"
   },
   "productInformationsUnderlayReturn": {
-    "title": "Informations sur le produit"
+    "title": "Informations sur le produit",
+    "description": "Vous pouvez accéder aux informations demandées en retournant le produit à l'envers"
   },
   "productInformationsLinerReturn": {
-    "title": "Informations sur le produit"
+    "title": "Informations sur le produit",
+    "description": "Vous pouvez accéder aux informations demandées en regardant le bas de votre liner"
   },
   "basicInformationsReturn": {
     "title": "Informations de base",

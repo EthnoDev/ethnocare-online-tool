@@ -10,6 +10,9 @@ export default function ProductInformationUnderlay() {
         <h1 className="text-3xl font-bold text-center text-slate-900 leading-tight">
           {t("productInformationsUnderlayReturn.title")}
         </h1>
+        <p className="mt-3 text-center text-base text-slate-500">
+          {t("productInformationsUnderlayReturn.description")}
+        </p>
       </div>
     </PageWrapper>
   );

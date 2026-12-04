@@ -46,13 +46,16 @@
     "note": "*If not, try using our assistance tool to see if it can provide a solution before proceeding with the return."
   },
   "productInformationsOverlayReturn": {
-    "title": "Product Informations"
+    "title": "Product Informations",
+    "description": "You can access the requested information by flipping the product inside out"
   },
   "productInformationsUnderlayReturn": {
-    "title": "Product Informations"
+    "title": "Product Informations",
+    "description": "You can access the requested information by flipping the product inside out"
   },
   "productInformationsLinerReturn": {
-    "title": "Product Informations"
+    "title": "Product Informations",
+    "description": "You can access the requested information by looking on the bottom of your liner"
   },
   "basicInformationsReturn": {
     "title": "Basic Informations",
