@@ -8,11 +8,9 @@ import XIcon from "../../assets/x.svg";
 import { getWarrantyStatus } from "../../data/warranty";
 import { getLinerSizingChartPath } from "../../data/sizingCharts";
 const productRoutes = {
-  "Overlay TT": "/return/overlay/product-information",
-  "Overlay TF": "/return/overlay/product-information",
-  "Underlay TT": "/return/underlay/product-information",
-  "Liner TT": "/return/liner/product-information",
-  "Liner TF": "/return/liner/product-information",
+  Overlay: "/return/overlay/product-information",
+  Underlay: "/return/underlay/product-information",
+  Liner: "/return/liner/product-information",
 };
 const products = Object.keys(productRoutes);
 const returnReasons = [
@@ -22,11 +20,9 @@ const returnReasons = [
 const linerReturnReasons = ["badFit", "incorrectProduct", "orderError", "trialReturn", "other"];
 const underlayReturnReasons = ["badFit", "fabricTear", "incorrectProduct", "orderError", "trialReturn", "other"];
 const returnReasonsByProduct = {
-  "Overlay TT": returnReasons,
-  "Overlay TF": returnReasons,
-  "Underlay TT": underlayReturnReasons,
-  "Liner TT": linerReturnReasons,
-  "Liner TF": linerReturnReasons,
+  Overlay: returnReasons,
+  Underlay: underlayReturnReasons,
+  Liner: linerReturnReasons,
 };
 const reasonsWithAdditionalComments = ["incorrectProduct", "orderError", "trialReturn", "other"];
 const fitDatePlaceholder = "MM/DD/YYYY";
@@ -344,7 +340,7 @@ export default function BasicInformations() {
   const [saveError, setSaveError] = useState(false);
   const [isContinuing, setIsContinuing] = useState(false);
   const navigationTimerRef = useRef(null);
-  const isLiner = product === "Liner TT" || product === "Liner TF";
+  const isLiner = product === "Liner";
 
   useEffect(() => () => clearTimeout(navigationTimerRef.current), []);
 

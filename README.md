@@ -47,8 +47,9 @@ documents.
 ### Returns
 
 - The Return section includes an assistance-tool question and a basic
-  information page with product and return-reason selectors and initial-fit and
-  failure dates. The last four return reasons show an additional-comments field.
+  information page with Overlay, Underlay, and Liner product options, return-
+  reason selectors, and initial-fit and failure dates. The last four return
+  reasons show an additional-comments field.
   A product must be selected before choosing a return reason; available reasons
   depend on the product, and an incompatible selection is cleared when the
   product changes. Liner products show an optional sizing-chart checkbox with a
@@ -57,7 +58,7 @@ documents.
   The date fields use MM/DD/YYYY. Confirm validates the product, the initial
   fit date for fitted products, the return reason, and
   any required additional comments, in that order. Fitted Overlay products at
-  seven calendar months and fitted Underlay TT products at 60 days show a
+  seven calendar months and fitted Underlay products at 60 days show a
   warranty notice without saving. Otherwise, confirmed answers are saved in
   browser localStorage under `return_answers`, and the user proceeds to the
   product-specific information page with guidance and an image showing where to
