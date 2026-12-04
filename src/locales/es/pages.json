@@ -59,7 +59,8 @@
     "transfemoral": "Transfemoral",
     "versionRequired": "Seleccione la versión del Overlay.",
     "sizeTitle": "Tamaño del Overlay",
-    "sizePlaceholder": "Código junto a REF"
+    "sizePlaceholder": "Código junto a REF",
+    "lotNumberTitle": "Número de lote del Overlay"
   },
   "productInformationsUnderlayReturn": {
     "title": "Información del producto",

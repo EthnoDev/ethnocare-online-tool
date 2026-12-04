@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
 import DropdownSection from "../../../components/DropdownSection";
+import SelectableOption from "../../../components/SelectableOption";
 import OverlayImage from "../../../assets/productInfo/Overlay.png";
 
 const overlaySizes = {
@@ -20,10 +21,44 @@ const overlaySizes = {
 };
 
 export default function ProductInformationOverlay() {
-  const { t } = useTranslation("pages");
+  const { t } = useTranslation(["pages", "common"]);
   const [productVersion, setProductVersion] = useState("");
   const [productVersionError, setProductVersionError] = useState(false);
   const [overlaySize, setOverlaySize] = useState("");
+  const [overlayLotNumber, setOverlayLotNumber] = useState("");
+  const lotNumberPrefix = { OV: "OV", OVTF: "OV(TF)" }[productVersion] || "";
+  const displayedLotNumber = overlayLotNumber;
+
+  const handleLotNumberChange = (event) => {
+    const input = event.target;
+    const position = input.selectionStart;
+    let digits = input.value.replace(/\D/g, "").slice(0, 6);
+    let cursorDigits = Math.min(
+      input.value.slice(0, position).replace(/\D/g, "").length,
+      6,
+    );
+    const previousDigits = overlayLotNumber;
+
+    if (digits === previousDigits) {
+      if (event.nativeEvent.inputType === "deleteContentBackward" && cursorDigits > 0) {
+        digits = digits.slice(0, cursorDigits - 1) + digits.slice(cursorDigits);
+        cursorDigits -= 1;
+      } else if (
+        event.nativeEvent.inputType === "deleteContentForward" &&
+        cursorDigits < digits.length
+      ) {
+        digits = digits.slice(0, cursorDigits) + digits.slice(cursorDigits + 1);
+      }
+    }
+
+    setOverlayLotNumber(digits);
+    const cursorPosition = cursorDigits;
+    requestAnimationFrame(() => {
+      if (document.activeElement === input) {
+        input.setSelectionRange(cursorPosition, cursorPosition);
+      }
+    });
+  };
 
   return (
     <PageWrapper showBack={true} backTo="/return/basic-information">
@@ -55,6 +90,7 @@ export default function ProductInformationOverlay() {
             setProductVersion(value);
             setProductVersionError(false);
             setOverlaySize("");
+            setOverlayLotNumber("");
           }}
           error={productVersionError ? t("productInformationsOverlayReturn.versionRequired") : ""}
           className="mt-8"
@@ -81,6 +117,37 @@ export default function ProductInformationOverlay() {
           }}
           className="mt-6"
         />
+        <section className="mt-6" aria-labelledby="overlay-lot-number-label">
+          <label
+            id="overlay-lot-number-label"
+            htmlFor="overlay-lot-number"
+            className="block text-left text-xl font-semibold"
+          >
+            {t("productInformationsOverlayReturn.lotNumberTitle")}
+          </label>
+          <div className="mt-2 flex h-10 w-full items-center rounded-md border border-gray-200 bg-white px-4 text-base hover:border-black focus-within:border-transparent focus-within:ring-2 focus-within:ring-[#090C41]">
+            {productVersion && (
+              <>
+                <span className="font-semibold">{lotNumberPrefix}</span>
+                <span>-</span>
+              </>
+            )}
+            <input
+              id="overlay-lot-number"
+              type="text"
+              inputMode="numeric"
+              value={displayedLotNumber}
+              readOnly={!productVersion}
+              onFocus={() => {
+                if (!productVersion) setProductVersionError(true);
+              }}
+              onChange={handleLotNumberChange}
+              className="h-full min-w-0 flex-1 bg-transparent text-left outline-none"
+            />
+          </div>
+        </section>
+        <div className="mt-10" />
+        <SelectableOption label={t("common:cta.confirm")} />
       </div>
     </PageWrapper>
   );
