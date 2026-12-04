@@ -60,8 +60,8 @@ documents.
   seven calendar months and fitted Underlay TT products at 60 days show a
   warranty notice without saving. Otherwise, confirmed answers are saved in
   browser localStorage under `return_answers`, and the user proceeds to the
-  product-specific information page with guidance on where to find the requested
-  information on the selected product.
+  product-specific information page with guidance and an image showing where to
+  find the requested information on the selected product.
   The remaining return flow is not yet available.
 
 ### Languages and supporting tools
