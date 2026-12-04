@@ -83,7 +83,7 @@
     "neverFitted": "El producto nunca se ha ajustado",
     "reason": "Motivo de la devolución",
     "reasonPlaceholder": "Motivo",
-    "reasonRequired": "Seleccione un motivo para la devolución.",
+    "reasonRequired": "Seleccione el motivo para la devolución.",
     "additionalComments": "Comentarios adicionales",
     "additionalCommentsPlaceholder": "Ejemplo de mensaje...",
     "additionalCommentsDescription": "Añada comentarios adicionales para ayudarnos a comprender mejor su problema.",
