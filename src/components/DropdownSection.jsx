@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 export default function DropdownSection({
   id,
   title,
+  titleAccessory,
   placeholder,
   options,
   value,
@@ -74,9 +75,12 @@ export default function DropdownSection({
 
   return (
     <section className={className}>
-      <label id={`${id}-label`} htmlFor={id} className="block text-left text-xl font-semibold">
-        {title}
-      </label>
+      <div className="flex items-center gap-2">
+        <label id={`${id}-label`} htmlFor={id} className="block text-left text-xl font-semibold">
+          {title}
+        </label>
+        {titleAccessory}
+      </div>
       <div
         ref={menuRef}
         className="relative mt-2"

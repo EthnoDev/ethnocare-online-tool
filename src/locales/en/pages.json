@@ -66,7 +66,13 @@
   },
   "productInformationsUnderlayReturn": {
     "title": "Product Informations",
-    "description": "You can access the requested information by flipping the product inside out"
+    "description": "You can access the requested information by flipping the product inside out",
+    "designTitle": "Product design",
+    "designInfo": "About product design",
+    "designClose": "Close",
+    "designPlaceholder": "Select product design",
+    "open": "Open",
+    "closed": "Closed"
   },
   "productInformationsLinerReturn": {
     "title": "Product Informations",

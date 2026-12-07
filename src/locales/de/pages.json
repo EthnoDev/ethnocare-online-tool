@@ -71,7 +71,13 @@
   },
   "productInformationsUnderlayReturn": {
     "title": "Produktinformationen",
-    "description": "Die angeforderten Informationen finden Sie, indem Sie das Produkt auf links drehen"
+    "description": "Die angeforderten Informationen finden Sie, indem Sie das Produkt auf links drehen",
+    "designTitle": "Produktausführung",
+    "designInfo": "Informationen zur Produktausführung",
+    "designClose": "Schließen",
+    "designPlaceholder": "Produktausführung auswählen",
+    "open": "Offen",
+    "closed": "Geschlossen"
   },
   "productInformationsLinerReturn": {
     "title": "Produktinformationen",

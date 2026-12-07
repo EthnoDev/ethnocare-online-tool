@@ -71,7 +71,13 @@
   },
   "productInformationsUnderlayReturn": {
     "title": "Información del producto",
-    "description": "Puede acceder a la información solicitada volteando el producto del revés"
+    "description": "Puede acceder a la información solicitada volteando el producto del revés",
+    "designTitle": "Diseño del producto",
+    "designInfo": "Acerca del diseño del producto",
+    "designClose": "Cerrar",
+    "designPlaceholder": "Seleccione el diseño del producto",
+    "open": "Abierto",
+    "closed": "Cerrado"
   },
   "productInformationsLinerReturn": {
     "title": "Información del producto",
