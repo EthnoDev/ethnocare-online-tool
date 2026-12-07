@@ -55,7 +55,14 @@
     "versionRequired": "Please select the Overlay version.",
     "sizeTitle": "Overlay size",
     "sizePlaceholder": "Code next to REF",
-    "lotNumberTitle": "Overlay lot number"
+    "sizeRequired": "Please select the Overlay size.",
+    "lotNumberTitle": "Overlay lot number",
+    "lotNumberRequired": "Please complete all parts of the Overlay lot number.",
+    "lotNumberParts": {
+      "year": "Lot number first part",
+      "month": "Lot number second part",
+      "day": "Lot number third part"
+    }
   },
   "productInformationsUnderlayReturn": {
     "title": "Product Informations",

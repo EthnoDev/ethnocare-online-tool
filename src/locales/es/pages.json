@@ -60,7 +60,14 @@
     "versionRequired": "Seleccione la versión del Overlay.",
     "sizeTitle": "Tamaño del Overlay",
     "sizePlaceholder": "Código junto a REF",
-    "lotNumberTitle": "Número de lote del Overlay"
+    "sizeRequired": "Seleccione la talla del Overlay.",
+    "lotNumberTitle": "Número de lote del Overlay",
+    "lotNumberRequired": "Complete todas las partes del número de lote del Overlay.",
+    "lotNumberParts": {
+      "year": "Primera parte del número de lote",
+      "month": "Segunda parte del número de lote",
+      "day": "Tercera parte del número de lote"
+    }
   },
   "productInformationsUnderlayReturn": {
     "title": "Información del producto",

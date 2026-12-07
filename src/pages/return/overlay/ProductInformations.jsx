@@ -25,39 +25,14 @@ export default function ProductInformationOverlay() {
   const [productVersion, setProductVersion] = useState("");
   const [productVersionError, setProductVersionError] = useState(false);
   const [overlaySize, setOverlaySize] = useState("");
-  const [overlayLotNumber, setOverlayLotNumber] = useState("");
+  const [overlayLotNumber, setOverlayLotNumber] = useState({ year: "", month: "", day: "" });
+  const [confirmAttempted, setConfirmAttempted] = useState(false);
   const lotNumberPrefix = { OV: "OV", OVTF: "OV(TF)" }[productVersion] || "";
-  const displayedLotNumber = overlayLotNumber;
+  const lotNumberIncomplete = confirmAttempted && Object.values(overlayLotNumber).some((part) => !part);
 
-  const handleLotNumberChange = (event) => {
-    const input = event.target;
-    const position = input.selectionStart;
-    let digits = input.value.replace(/\D/g, "").slice(0, 6);
-    let cursorDigits = Math.min(
-      input.value.slice(0, position).replace(/\D/g, "").length,
-      6,
-    );
-    const previousDigits = overlayLotNumber;
-
-    if (digits === previousDigits) {
-      if (event.nativeEvent.inputType === "deleteContentBackward" && cursorDigits > 0) {
-        digits = digits.slice(0, cursorDigits - 1) + digits.slice(cursorDigits);
-        cursorDigits -= 1;
-      } else if (
-        event.nativeEvent.inputType === "deleteContentForward" &&
-        cursorDigits < digits.length
-      ) {
-        digits = digits.slice(0, cursorDigits) + digits.slice(cursorDigits + 1);
-      }
-    }
-
-    setOverlayLotNumber(digits);
-    const cursorPosition = cursorDigits;
-    requestAnimationFrame(() => {
-      if (document.activeElement === input) {
-        input.setSelectionRange(cursorPosition, cursorPosition);
-      }
-    });
+  const handleConfirm = () => {
+    setConfirmAttempted(true);
+    setProductVersionError(!productVersion);
   };
 
   return (
@@ -90,7 +65,7 @@ export default function ProductInformationOverlay() {
             setProductVersion(value);
             setProductVersionError(false);
             setOverlaySize("");
-            setOverlayLotNumber("");
+            setOverlayLotNumber({ year: "", month: "", day: "" });
           }}
           error={productVersionError ? t("productInformationsOverlayReturn.versionRequired") : ""}
           className="mt-8"
@@ -108,6 +83,7 @@ export default function ProductInformationOverlay() {
           })}
           value={overlaySize}
           onChange={setOverlaySize}
+          error={confirmAttempted && !overlaySize ? t("productInformationsOverlayReturn.sizeRequired") : ""}
           onRequestOpen={() => {
             if (!productVersion) {
               setProductVersionError(true);
@@ -117,37 +93,50 @@ export default function ProductInformationOverlay() {
           }}
           className="mt-6"
         />
-        <section className="mt-6" aria-labelledby="overlay-lot-number-label">
-          <label
-            id="overlay-lot-number-label"
-            htmlFor="overlay-lot-number"
-            className="block text-left text-xl font-semibold"
-          >
+        <fieldset className="mt-6">
+          <legend className="block text-left text-xl font-semibold">
             {t("productInformationsOverlayReturn.lotNumberTitle")}
-          </label>
-          <div className="mt-2 flex h-10 w-full items-center rounded-md border border-gray-200 bg-white px-4 text-base hover:border-black focus-within:border-transparent focus-within:ring-2 focus-within:ring-[#090C41]">
+          </legend>
+          <div className="mt-2 flex items-center gap-2 text-base">
             {productVersion && (
-              <>
-                <span className="font-semibold">{lotNumberPrefix}</span>
-                <span>-</span>
-              </>
+              <span className="font-semibold">{lotNumberPrefix}-</span>
             )}
-            <input
-              id="overlay-lot-number"
-              type="text"
-              inputMode="numeric"
-              value={displayedLotNumber}
-              readOnly={!productVersion}
-              onFocus={() => {
-                if (!productVersion) setProductVersionError(true);
-              }}
-              onChange={handleLotNumberChange}
-              className="h-full min-w-0 flex-1 bg-transparent text-left outline-none"
-            />
+            {["year", "month", "day"].map((part, index) => (
+              <div key={part} className="flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true">-</span>}
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  aria-label={t(`productInformationsOverlayReturn.lotNumberParts.${part}`)}
+                  aria-invalid={confirmAttempted && !overlayLotNumber[part]}
+                  aria-describedby={confirmAttempted && !overlayLotNumber[part] ? "overlay-lot-number-error" : undefined}
+                  value={overlayLotNumber[part]}
+                  readOnly={!productVersion}
+                  onFocus={() => {
+                    if (!productVersion) setProductVersionError(true);
+                  }}
+                  onChange={(event) => {
+                    const digits = event.target.value.replace(/\D/g, "").slice(0, 2);
+                    setOverlayLotNumber((current) => ({ ...current, [part]: digits }));
+                  }}
+                  className={`h-10 w-14 rounded-md border bg-white px-2 text-center outline-none focus:border-transparent focus:ring-2 ${
+                    confirmAttempted && !overlayLotNumber[part]
+                      ? "border-red-400 focus:ring-red-400"
+                      : "border-gray-200 hover:border-black focus:ring-[#090C41]"
+                  }`}
+                />
+              </div>
+            ))}
           </div>
-        </section>
+          {lotNumberIncomplete && (
+            <p id="overlay-lot-number-error" className="mt-2 text-left text-sm text-red-600 font-sans" role="alert" aria-live="polite">
+              {t("productInformationsOverlayReturn.lotNumberRequired")}
+            </p>
+          )}
+        </fieldset>
         <div className="mt-10" />
-        <SelectableOption label={t("common:cta.confirm")} />
+        <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
       </div>
     </PageWrapper>
   );

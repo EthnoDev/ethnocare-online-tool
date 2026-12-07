@@ -60,7 +60,14 @@
     "versionRequired": "Bitte wählen Sie die Overlay-Version aus.",
     "sizeTitle": "Overlay-Größe",
     "sizePlaceholder": "Code neben REF",
-    "lotNumberTitle": "Overlay-Chargennummer"
+    "sizeRequired": "Bitte wählen Sie die Overlay-Größe aus.",
+    "lotNumberTitle": "Overlay-Chargennummer",
+    "lotNumberRequired": "Bitte füllen Sie alle Teile der Overlay-Chargennummer aus.",
+    "lotNumberParts": {
+      "year": "Erster Teil der Chargennummer",
+      "month": "Zweiter Teil der Chargennummer",
+      "day": "Dritter Teil der Chargennummer"
+    }
   },
   "productInformationsUnderlayReturn": {
     "title": "Produktinformationen",
