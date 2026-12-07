@@ -68,6 +68,8 @@
     "title": "Product Informations",
     "description": "You can access the requested information by flipping the product inside out",
     "designTitle": "Product design",
+    "openLabel": "Underlay Open",
+    "closedLabel": "Underlay Closed",
     "designInfo": "About product design",
     "designClose": "Close",
     "designPlaceholder": "Select product design",

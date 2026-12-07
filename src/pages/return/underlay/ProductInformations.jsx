@@ -1,35 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
 import DropdownSection from "../../../components/DropdownSection";
-import PageTransitionWrapper from "../../../components/PageTransitionWrapper";
+import UnderlayDesignPopup from "../../../components/UnderlayDesignPopup";
 import UnderlayImage from "../../../assets/productInfo/Underlay.png";
-import XIcon from "../../../assets/x.svg";
 import InfoIcon from "../../../assets/info-icon.svg";
 
 export default function ProductInformationUnderlay() {
   const { t } = useTranslation("pages");
   const [productDesign, setProductDesign] = useState("");
   const [designPopupOpen, setDesignPopupOpen] = useState(false);
-  const closeButtonRef = useRef(null);
-
-  useEffect(() => {
-    if (!designPopupOpen) return;
-    const previousFocus = document.activeElement;
-    closeButtonRef.current?.focus();
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setDesignPopupOpen(false);
-      if (event.key === "Tab") {
-        event.preventDefault();
-        closeButtonRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      previousFocus?.focus();
-    };
-  }, [designPopupOpen]);
 
   return (
     <PageWrapper showBack={true} backTo="/return/basic-information">
@@ -73,32 +53,7 @@ export default function ProductInformationUnderlay() {
         />
       </div>
       {designPopupOpen && (
-        <>
-          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-10" onClick={() => setDesignPopupOpen(false)} />
-          <div
-            className="fixed inset-0 flex items-center justify-center z-20 pointer-events-none px-4"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="underlay-design-popup-title"
-          >
-            <PageTransitionWrapper>
-              <div className="bg-white p-6 rounded-xl shadow-xl relative w-full max-w-sm text-center font-sans pointer-events-auto">
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={() => setDesignPopupOpen(false)}
-                  aria-label={t("productInformationsUnderlayReturn.designClose")}
-                  className="absolute top-4 right-4 w-5 h-5 cursor-pointer flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
-                >
-                  <img src={XIcon} alt="" className="w-5 h-5 pointer-events-none" />
-                </button>
-                <h2 id="underlay-design-popup-title" className="text-2xl font-bold mt-3 text-slate-900 leading-tight">
-                  {t("productInformationsUnderlayReturn.designTitle")}
-                </h2>
-              </div>
-            </PageTransitionWrapper>
-          </div>
-        </>
+        <UnderlayDesignPopup onClose={() => setDesignPopupOpen(false)} />
       )}
     </PageWrapper>
   );

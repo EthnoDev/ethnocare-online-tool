@@ -73,6 +73,8 @@
     "title": "Información del producto",
     "description": "Puede acceder a la información solicitada volteando el producto del revés",
     "designTitle": "Diseño del producto",
+    "openLabel": "Underlay abierto",
+    "closedLabel": "Underlay cerrado",
     "designInfo": "Acerca del diseño del producto",
     "designClose": "Cerrar",
     "designPlaceholder": "Seleccione el diseño del producto",

@@ -73,6 +73,8 @@
     "title": "Produktinformationen",
     "description": "Die angeforderten Informationen finden Sie, indem Sie das Produkt auf links drehen",
     "designTitle": "Produktausführung",
+    "openLabel": "Underlay offen",
+    "closedLabel": "Underlay geschlossen",
     "designInfo": "Informationen zur Produktausführung",
     "designClose": "Schließen",
     "designPlaceholder": "Produktausführung auswählen",
