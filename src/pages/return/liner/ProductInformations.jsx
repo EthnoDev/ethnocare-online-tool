@@ -11,6 +11,9 @@ export default function ProductInformationLiner() {
   const [suspensionType, setSuspensionType] = useState("");
   const [linerMaterial, setLinerMaterial] = useState("");
   const [popupType, setPopupType] = useState(null);
+  const [suspensionError, setSuspensionError] = useState(false);
+  const [materialError, setMaterialError] = useState(false);
+  const [linerSize, setLinerSize] = useState("");
 
   return (
     <PageWrapper showBack={true} backTo="/return/basic-information">
@@ -49,7 +52,12 @@ export default function ProductInformationLiner() {
             { value: "Cushion", label: t("productInformationsLinerReturn.cushion") },
           ]}
           value={suspensionType}
-          onChange={setSuspensionType}
+          onChange={(value) => {
+            setSuspensionType(value);
+            setSuspensionError(false);
+            setLinerSize("");
+          }}
+          error={suspensionError ? t("productInformationsLinerReturn.suspensionRequired") : ""}
           className="mt-8"
         />
         <DropdownSection
@@ -72,7 +80,26 @@ export default function ProductInformationLiner() {
             { value: "Gel", label: t("productInformationsLinerReturn.gel") },
           ]}
           value={linerMaterial}
-          onChange={setLinerMaterial}
+          onChange={(value) => {
+            setLinerMaterial(value);
+            setMaterialError(false);
+            setLinerSize("");
+          }}
+          error={materialError ? t("productInformationsLinerReturn.materialRequired") : ""}
+          className="mt-6"
+        />
+        <DropdownSection
+          id="liner-size"
+          title={t("productInformationsLinerReturn.sizeTitle")}
+          placeholder={t("productInformationsLinerReturn.sizePlaceholder")}
+          options={[]}
+          value={linerSize}
+          onChange={setLinerSize}
+          onRequestOpen={() => {
+            setSuspensionError(!suspensionType);
+            setMaterialError(!linerMaterial);
+            return !!suspensionType && !!linerMaterial;
+          }}
           className="mt-6"
         />
       </div>
