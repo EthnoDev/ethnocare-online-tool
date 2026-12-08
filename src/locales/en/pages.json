@@ -92,6 +92,7 @@
     "materialTitle": "Liner material",
     "suspensionRequired": "Please select the suspension type.",
     "materialRequired": "Please select the liner material.",
+    "sizeRequired": "Please select the liner size.",
     "sizeTitle": "Liner size",
     "sizePlaceholder": "Code next to REF",
     "materialPlaceholder": "Silicone (grey fabric), Gel (black fabric)",

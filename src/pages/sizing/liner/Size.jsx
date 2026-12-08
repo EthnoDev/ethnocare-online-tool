@@ -7,6 +7,7 @@ import LinerAvailabilityNotice from "../../../components/LinerAvailabilityNotice
 import RedirectIcon from "../../../components/RedirectIcon";
 import { trackSizingCompleted } from "../../../components/trackSizingCompleted";
 import { getLinerSizingChartPath } from "../../../data/sizingCharts";
+import { formatLinerSizeCode } from "../../../data/linerSizes";
 
 // Product Assets
 import cushionGelLinerImg from "../../../assets/products/cushionGelLiner.png";
@@ -98,28 +99,13 @@ export default function SizeLiner() {
       primaryCircumference = parts[1];
     }
 
-    if (ampKey === "transtibial" && linerMaterial === "s30") {
-      return `LNR-SIL-${suspensionCode}-${thicknessCode}-${primaryCircumference}-30`;
-    }
-
-    if (ampKey === "transtibial" && linerMaterial === "s40") {
-      return `LNR-SIL-${suspensionCode}-3-${primaryCircumference}-40`;
-    }
-
-    if (ampKey === "transfemoral" && linerMaterial === "s40" && isPin) {
-      return `LNR-TF-SIL-L-2-${primaryCircumference}-40`;
-    }
-
-    if ((ampKey === "transtibial" || ampKey === "transfemoral") && (linerMaterial === "gel" || !isSilicone)) {
-      // Format 6mm and 9mm as tapered profiles (3-6 and 3-9)
-      let gelThicknessFormatted = thicknessCode;
-      if (thicknessCode === "6") gelThicknessFormatted = "3-6";
-      if (thicknessCode === "9") gelThicknessFormatted = "3-9";
-
-      return `LNR-GEL-${suspensionCode}-${gelThicknessFormatted}-${primaryCircumference}`;
-    }
-
-    return `LNR-${primaryCircumference}`;
+    return formatLinerSizeCode({
+      amputation: ampKey,
+      material: linerMaterial,
+      suspensionCode,
+      thicknessCode,
+      circumference: primaryCircumference,
+    });
   };
 
   const sizeCode = getSizeCode();
@@ -132,25 +118,13 @@ export default function SizeLiner() {
     const primaryIndex = parts.length === 2 ? 0 : parts.length === 3 ? 1 : 0;
 
     // Helper to format a SKU with a specific circumference part
-    const formatSku = (circPart) => {
-      if (ampKey === "transtibial" && linerMaterial === "s30") {
-        return `LNR-SIL-${suspensionCode}-${thicknessCode}-${circPart}-30`;
-      }
-      if (ampKey === "transtibial" && linerMaterial === "s40") {
-        return `LNR-SIL-${suspensionCode}-3-${circPart}-40`;
-      }
-      if (ampKey === "transfemoral" && linerMaterial === "s40" && isPin) {
-        return `LNR-TF-SIL-L-2-${circPart}-40`;
-      }
-      if ((ampKey === "transtibial" || ampKey === "transfemoral") && (linerMaterial === "gel" || !isSilicone)) {
-        let gelThicknessFormatted = thicknessCode;
-        if (thicknessCode === "6") gelThicknessFormatted = "3-6";
-        if (thicknessCode === "9") gelThicknessFormatted = "3-9";
-
-        return `LNR-GEL-${suspensionCode}-${gelThicknessFormatted}-${circPart}`;
-      }
-      return `LNR-${circPart}`;
-    };
+    const formatSku = (circPart) => formatLinerSizeCode({
+      amputation: ampKey,
+      material: linerMaterial,
+      suspensionCode,
+      thicknessCode,
+      circumference: circPart,
+    });
 
     const altIndices = parts.length === 2 ? [1] : parts.length === 3 ? [0, 2] : [];
 

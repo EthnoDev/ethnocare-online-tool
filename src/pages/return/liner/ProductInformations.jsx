@@ -2,18 +2,27 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
 import DropdownSection from "../../../components/DropdownSection";
+import SelectableOption from "../../../components/SelectableOption";
 import LinerInformationPopup from "../../../components/LinerInformationPopup";
 import LinerImage from "../../../assets/productInfo/Liner.png";
 import InfoIcon from "../../../assets/info-icon.svg";
+import { getLinerSizeOptions } from "../../../data/linerSizes";
 
 export default function ProductInformationLiner() {
-  const { t } = useTranslation("pages");
+  const { t } = useTranslation(["pages", "common"]);
   const [suspensionType, setSuspensionType] = useState("");
   const [linerMaterial, setLinerMaterial] = useState("");
   const [popupType, setPopupType] = useState(null);
   const [suspensionError, setSuspensionError] = useState(false);
   const [materialError, setMaterialError] = useState(false);
   const [linerSize, setLinerSize] = useState("");
+  const [confirmAttempted, setConfirmAttempted] = useState(false);
+
+  const handleConfirm = () => {
+    setConfirmAttempted(true);
+    setSuspensionError(!suspensionType);
+    setMaterialError(!linerMaterial);
+  };
 
   return (
     <PageWrapper showBack={true} backTo="/return/basic-information">
@@ -92,9 +101,10 @@ export default function ProductInformationLiner() {
           id="liner-size"
           title={t("productInformationsLinerReturn.sizeTitle")}
           placeholder={t("productInformationsLinerReturn.sizePlaceholder")}
-          options={[]}
+          options={suspensionType && linerMaterial ? getLinerSizeOptions(suspensionType, linerMaterial) : []}
           value={linerSize}
           onChange={setLinerSize}
+          error={confirmAttempted && !linerSize ? t("productInformationsLinerReturn.sizeRequired") : ""}
           onRequestOpen={() => {
             setSuspensionError(!suspensionType);
             setMaterialError(!linerMaterial);
@@ -102,6 +112,8 @@ export default function ProductInformationLiner() {
           }}
           className="mt-6"
         />
+        <div className="mt-10" />
+        <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
       </div>
       {popupType && (
         <LinerInformationPopup type={popupType} onClose={() => setPopupType(null)} />

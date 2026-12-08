@@ -97,6 +97,7 @@
     "materialTitle": "Matériau du liner",
     "suspensionRequired": "Veuillez sélectionner le type de suspension.",
     "materialRequired": "Veuillez sélectionner le matériau du liner.",
+    "sizeRequired": "Veuillez sélectionner la taille du liner.",
     "sizeTitle": "Taille du liner",
     "sizePlaceholder": "Code à côté de REF",
     "materialPlaceholder": "Silicone (tissu gris), Gel (tissu noir)",
