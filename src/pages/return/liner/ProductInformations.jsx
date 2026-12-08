@@ -2,14 +2,15 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
 import DropdownSection from "../../../components/DropdownSection";
-import LinerSuspensionPopup from "../../../components/LinerSuspensionPopup";
+import LinerInformationPopup from "../../../components/LinerInformationPopup";
 import LinerImage from "../../../assets/productInfo/Liner.png";
 import InfoIcon from "../../../assets/info-icon.svg";
 
 export default function ProductInformationLiner() {
   const { t } = useTranslation("pages");
   const [suspensionType, setSuspensionType] = useState("");
-  const [suspensionPopupOpen, setSuspensionPopupOpen] = useState(false);
+  const [linerMaterial, setLinerMaterial] = useState("");
+  const [popupType, setPopupType] = useState(null);
 
   return (
     <PageWrapper showBack={true} backTo="/return/basic-information">
@@ -34,7 +35,7 @@ export default function ProductInformationLiner() {
           titleAccessory={
             <button
               type="button"
-              onClick={() => setSuspensionPopupOpen(true)}
+              onClick={() => setPopupType("suspension")}
               aria-label={t("productInformationsLinerReturn.suspensionInfo")}
               aria-haspopup="dialog"
               className="-ml-2 translate-y-px inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-[#090C41]"
@@ -51,9 +52,32 @@ export default function ProductInformationLiner() {
           onChange={setSuspensionType}
           className="mt-8"
         />
+        <DropdownSection
+          id="liner-material"
+          title={t("productInformationsLinerReturn.materialTitle")}
+          titleAccessory={
+            <button
+              type="button"
+              onClick={() => setPopupType("material")}
+              aria-label={t("productInformationsLinerReturn.materialInfo")}
+              aria-haspopup="dialog"
+              className="-ml-2 translate-y-px inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-[#090C41]"
+            >
+              <img src={InfoIcon} alt="" className="h-7 w-8 pointer-events-none" />
+            </button>
+          }
+          placeholder={t("productInformationsLinerReturn.materialPlaceholder")}
+          options={[
+            { value: "Silicone", label: t("productInformationsLinerReturn.silicone") },
+            { value: "Gel", label: t("productInformationsLinerReturn.gel") },
+          ]}
+          value={linerMaterial}
+          onChange={setLinerMaterial}
+          className="mt-6"
+        />
       </div>
-      {suspensionPopupOpen && (
-        <LinerSuspensionPopup onClose={() => setSuspensionPopupOpen(false)} />
+      {popupType && (
+        <LinerInformationPopup type={popupType} onClose={() => setPopupType(null)} />
       )}
     </PageWrapper>
   );
