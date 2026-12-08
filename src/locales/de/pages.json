@@ -78,6 +78,10 @@
     "designInfo": "Informationen zur Produktausführung",
     "designClose": "Schließen",
     "designPlaceholder": "Produktausführung auswählen",
+    "designRequired": "Bitte wählen Sie die Produktausführung aus.",
+    "sizeRequired": "Bitte wählen Sie die Underlay-Größe aus.",
+    "sizeTitle": "Underlay-Größe",
+    "sizePlaceholder": "Code im oberen Saum",
     "open": "Offen",
     "closed": "Geschlossen"
   },

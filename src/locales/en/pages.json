@@ -73,6 +73,10 @@
     "designInfo": "About product design",
     "designClose": "Close",
     "designPlaceholder": "Select product design",
+    "designRequired": "Please select the product design.",
+    "sizeRequired": "Please select the Underlay size.",
+    "sizeTitle": "Underlay size",
+    "sizePlaceholder": "Code inside the top hem",
     "open": "Open",
     "closed": "Closed"
   },

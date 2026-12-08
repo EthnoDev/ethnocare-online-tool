@@ -78,6 +78,10 @@
     "designInfo": "À propos de la conception du produit",
     "designClose": "Fermer",
     "designPlaceholder": "Sélectionnez la conception du produit",
+    "designRequired": "Veuillez sélectionner la conception du produit.",
+    "sizeRequired": "Veuillez sélectionner la taille de l'Underlay.",
+    "sizeTitle": "Taille de l'Underlay",
+    "sizePlaceholder": "Code à l'intérieur de l'ourlet supérieur",
     "open": "Ouvert",
     "closed": "Fermé"
   },

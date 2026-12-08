@@ -2,14 +2,32 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
 import DropdownSection from "../../../components/DropdownSection";
+import SelectableOption from "../../../components/SelectableOption";
 import UnderlayDesignPopup from "../../../components/UnderlayDesignPopup";
 import UnderlayImage from "../../../assets/productInfo/Underlay.png";
 import InfoIcon from "../../../assets/info-icon.svg";
 
+const underlaySizes = {
+  Open: [
+    "23-SH", "23-MD", "23-LG", "23-XL",
+    "28-SH", "28-MD", "28-LG", "28-XL",
+    "35-SH", "35-MD", "35-LG", "35-XL",
+  ],
+  Closed: ["23-SH", "23-LG", "28-SH", "28-LG", "35-SH", "35-LG"],
+};
+
 export default function ProductInformationUnderlay() {
-  const { t } = useTranslation("pages");
+  const { t } = useTranslation(["pages", "common"]);
   const [productDesign, setProductDesign] = useState("");
   const [designPopupOpen, setDesignPopupOpen] = useState(false);
+  const [productDesignError, setProductDesignError] = useState(false);
+  const [underlaySize, setUnderlaySize] = useState("");
+  const [confirmAttempted, setConfirmAttempted] = useState(false);
+
+  const handleConfirm = () => {
+    setConfirmAttempted(true);
+    setProductDesignError(!productDesign);
+  };
 
   return (
     <PageWrapper showBack={true} backTo="/return/basic-information">
@@ -48,9 +66,36 @@ export default function ProductInformationUnderlay() {
             { value: "Closed", label: t("productInformationsUnderlayReturn.closed") },
           ]}
           value={productDesign}
-          onChange={setProductDesign}
+          onChange={(value) => {
+            setProductDesign(value);
+            setProductDesignError(false);
+            setUnderlaySize("");
+          }}
+          error={productDesignError ? t("productInformationsUnderlayReturn.designRequired") : ""}
           className="mt-8"
         />
+        <DropdownSection
+          id="underlay-size"
+          title={t("productInformationsUnderlayReturn.sizeTitle")}
+          placeholder={t("productInformationsUnderlayReturn.sizePlaceholder")}
+          options={(underlaySizes[productDesign] || []).map((size) => {
+            const code = `UDTT-${size}${productDesign === "Closed" ? "-C" : ""}`;
+            return { value: code, label: code };
+          })}
+          value={underlaySize}
+          onChange={setUnderlaySize}
+          error={confirmAttempted && !underlaySize ? t("productInformationsUnderlayReturn.sizeRequired") : ""}
+          onRequestOpen={() => {
+            if (!productDesign) {
+              setProductDesignError(true);
+              return false;
+            }
+            return true;
+          }}
+          className="mt-6"
+        />
+        <div className="mt-10" />
+        <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
       </div>
       {designPopupOpen && (
         <UnderlayDesignPopup onClose={() => setDesignPopupOpen(false)} />

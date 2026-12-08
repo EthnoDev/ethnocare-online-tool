@@ -78,6 +78,10 @@
     "designInfo": "Acerca del diseño del producto",
     "designClose": "Cerrar",
     "designPlaceholder": "Seleccione el diseño del producto",
+    "designRequired": "Seleccione el diseño del producto.",
+    "sizeRequired": "Seleccione la talla del Underlay.",
+    "sizeTitle": "Tamaño del Underlay",
+    "sizePlaceholder": "Código dentro del dobladillo superior",
     "open": "Abierto",
     "closed": "Cerrado"
   },
