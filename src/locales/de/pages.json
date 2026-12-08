@@ -87,7 +87,19 @@
   },
   "productInformationsLinerReturn": {
     "title": "Produktinformationen",
-    "description": "Die angeforderten Informationen finden Sie auf der Unterseite Ihres Liners"
+    "description": "Die angeforderten Informationen finden Sie auf der Unterseite Ihres Liners",
+    "suspensionTitle": "Suspensionstyp",
+    "suspensionPlaceholder": "Cushion (Nicht blockierend), Pin (Blockierend)",
+    "suspensionInfo": "Informationen zum Suspensionstyp",
+    "suspensionClose": "Schließen",
+    "cushionLinersTitle": "Cushion-Liner",
+    "pinLinersTitle": "Pin-Liner",
+    "gelCushionAlt": "Gel-Cushion-Liner",
+    "siliconeCushionAlt": "Silikon-Cushion-Liner",
+    "gelPinAlt": "Gel-Pin-Liner",
+    "siliconePinAlt": "Silikon-Pin-Liner",
+    "pin": "Pin",
+    "cushion": "Cushion"
   },
   "basicInformationsReturn": {
     "title": "Grundinformationen",
