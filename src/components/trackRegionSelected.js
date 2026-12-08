@@ -1,6 +1,6 @@
 import { track } from "@vercel/analytics";
 
-const REGION_LABELS = {
+export const REGION_LABELS = {
   africa: "africa",
   asia: "asia",
   europe: "europe",
