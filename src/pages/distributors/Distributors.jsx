@@ -8,12 +8,12 @@ import { regions } from "../../data/distributors";
 export default function Distributors() {
   const { t, i18n } = useTranslation("pages");
 
-  useEffect(() => {
-    trackDistributorsCompleted();
-  }, []);
-
   const product = (localStorage.getItem("product") || "").toLowerCase();
   const regionId = localStorage.getItem("region");
+
+  useEffect(() => {
+    trackDistributorsCompleted(regionId);
+  }, [regionId]);
 
   const region = regions.find((r) => r.id === regionId);
 
