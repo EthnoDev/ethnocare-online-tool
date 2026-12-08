@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import PageWrapper from "../../../components/PageWrapper";
 import DropdownSection from "../../../components/DropdownSection";
 import SelectableOption from "../../../components/SelectableOption";
@@ -18,15 +19,24 @@ const underlaySizes = {
 
 export default function ProductInformationUnderlay() {
   const { t } = useTranslation(["pages", "common"]);
+  const navigate = useNavigate();
   const [productDesign, setProductDesign] = useState("");
   const [designPopupOpen, setDesignPopupOpen] = useState(false);
   const [productDesignError, setProductDesignError] = useState(false);
   const [underlaySize, setUnderlaySize] = useState("");
   const [confirmAttempted, setConfirmAttempted] = useState(false);
+  const [isContinuing, setIsContinuing] = useState(false);
+  const navigationTimerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(navigationTimerRef.current), []);
 
   const handleConfirm = () => {
+    if (isContinuing) return;
     setConfirmAttempted(true);
     setProductDesignError(!productDesign);
+    if (!productDesign || !underlaySize) return;
+    setIsContinuing(true);
+    navigationTimerRef.current = setTimeout(() => navigate("/return/customer-information"), 200);
   };
 
   return (
@@ -95,7 +105,7 @@ export default function ProductInformationUnderlay() {
           className="mt-6"
         />
         <div className="mt-10" />
-        <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
+        <SelectableOption label={t("common:cta.confirm")} selected={isContinuing} onClick={handleConfirm} />
       </div>
       {designPopupOpen && (
         <UnderlayDesignPopup onClose={() => setDesignPopupOpen(false)} />

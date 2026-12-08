@@ -113,6 +113,9 @@
     "pin": "Pin",
     "cushion": "Cushion"
   },
+  "customerInformationsReturn": {
+    "title": "Información del cliente"
+  },
   "basicInformationsReturn": {
     "title": "Información básica",
     "description": "Complete la información de devolución",

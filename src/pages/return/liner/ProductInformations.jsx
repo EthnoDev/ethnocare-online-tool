@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import PageWrapper from "../../../components/PageWrapper";
 import DropdownSection from "../../../components/DropdownSection";
 import SelectableOption from "../../../components/SelectableOption";
@@ -10,6 +11,7 @@ import { getLinerSizeOptions } from "../../../data/linerSizes";
 
 export default function ProductInformationLiner() {
   const { t } = useTranslation(["pages", "common"]);
+  const navigate = useNavigate();
   const [suspensionType, setSuspensionType] = useState("");
   const [linerMaterial, setLinerMaterial] = useState("");
   const [popupType, setPopupType] = useState(null);
@@ -17,11 +19,19 @@ export default function ProductInformationLiner() {
   const [materialError, setMaterialError] = useState(false);
   const [linerSize, setLinerSize] = useState("");
   const [confirmAttempted, setConfirmAttempted] = useState(false);
+  const [isContinuing, setIsContinuing] = useState(false);
+  const navigationTimerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(navigationTimerRef.current), []);
 
   const handleConfirm = () => {
+    if (isContinuing) return;
     setConfirmAttempted(true);
     setSuspensionError(!suspensionType);
     setMaterialError(!linerMaterial);
+    if (!suspensionType || !linerMaterial || !linerSize) return;
+    setIsContinuing(true);
+    navigationTimerRef.current = setTimeout(() => navigate("/return/customer-information"), 200);
   };
 
   return (
@@ -113,7 +123,7 @@ export default function ProductInformationLiner() {
           className="mt-6"
         />
         <div className="mt-10" />
-        <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
+        <SelectableOption label={t("common:cta.confirm")} selected={isContinuing} onClick={handleConfirm} />
       </div>
       {popupType && (
         <LinerInformationPopup type={popupType} onClose={() => setPopupType(null)} />
