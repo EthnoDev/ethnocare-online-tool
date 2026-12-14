@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import PageWrapper from "../../components/PageWrapper";
 import SelectableOption from "../../components/SelectableOption";
 
@@ -27,6 +28,7 @@ const inputClassName = (hasError) =>
 
 export default function CustomerInformations() {
   const { t } = useTranslation(["pages", "common"]);
+  const navigate = useNavigate();
   const [address, setAddress] = useState({
     addressLine: "",
     city: "",
@@ -37,9 +39,9 @@ export default function CustomerInformations() {
   const [contact, setContact] = useState({ email: "", phoneNumber: "" });
   const [confirmAttempted, setConfirmAttempted] = useState(false);
   const [isContinuing, setIsContinuing] = useState(false);
-  const resetTimerRef = useRef(null);
+  const navigationTimerRef = useRef(null);
 
-  useEffect(() => () => clearTimeout(resetTimerRef.current), []);
+  useEffect(() => () => clearTimeout(navigationTimerRef.current), []);
 
   const isMissing = (value) => !value.trim();
   const showError = (value) => confirmAttempted && isMissing(value);
@@ -58,8 +60,7 @@ export default function CustomerInformations() {
     setConfirmAttempted(true);
     if (hasMissingFields || emailInvalid) return;
     setIsContinuing(true);
-    // TODO: wire up the next step of the return flow (navigation/submission)
-    resetTimerRef.current = setTimeout(() => setIsContinuing(false), 200);
+    navigationTimerRef.current = setTimeout(() => navigate("/return/options"), 200);
   };
 
   return (

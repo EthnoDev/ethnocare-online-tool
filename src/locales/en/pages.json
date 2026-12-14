@@ -128,6 +128,10 @@
     "emailRequired": "Please fill in the email.",
     "phoneNumberRequired": "Please fill in the phone number."
   },
+  "returnOptions": {
+    "title": "Return Options",
+    "description": "Select your return option"
+  },
   "basicInformationsReturn": {
     "title": "Basic Informations",
     "description": "Fill out the return information",

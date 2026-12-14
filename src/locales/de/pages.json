@@ -133,6 +133,10 @@
     "emailRequired": "Bitte geben Sie die E-Mail-Adresse ein.",
     "phoneNumberRequired": "Bitte geben Sie die Telefonnummer ein."
   },
+  "returnOptions": {
+    "title": "Rückgabeoptionen",
+    "description": "Wählen Sie Ihre Rückgabeoption"
+  },
   "basicInformationsReturn": {
     "title": "Grundinformationen",
     "description": "Füllen Sie die Rückgabeinformationen aus",

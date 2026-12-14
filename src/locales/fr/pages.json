@@ -133,6 +133,10 @@
     "emailRequired": "Veuillez indiquer le courriel.",
     "phoneNumberRequired": "Veuillez indiquer le numéro de téléphone."
   },
+  "returnOptions": {
+    "title": "Options de retour",
+    "description": "Sélectionnez votre option de retour"
+  },
   "basicInformationsReturn": {
     "title": "Informations de base",
     "description": "Remplissez les informations de retour",
