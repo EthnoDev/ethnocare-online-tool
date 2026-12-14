@@ -143,7 +143,12 @@
     "refund": "Remboursement",
     "refundNote": "*Veuillez noter que le remboursement ne peut être effectué que par le lieu d'achat d'origine",
     "otherRequest": "Autre demande",
-    "otherRequestDescription": "Décrivez votre demande"
+    "otherRequestDescription": "Décrivez votre demande",
+    "otherRequestPlaceholder": "Exemple de message...",
+    "otherRequestRequired": "Veuillez décrire votre demande."
+  },
+  "returnComplete": {
+    "title": "Retour du dispositif défectueux"
   },
   "basicInformationsReturn": {
     "title": "Informations de base",

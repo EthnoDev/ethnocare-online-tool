@@ -143,7 +143,12 @@
     "refund": "Reembolso",
     "refundNote": "*Tenga en cuenta que el reembolso solo puede ser emitido por el lugar de compra original",
     "otherRequest": "Otra solicitud",
-    "otherRequestDescription": "Describa su solicitud"
+    "otherRequestDescription": "Describa su solicitud",
+    "otherRequestPlaceholder": "Ejemplo de mensaje...",
+    "otherRequestRequired": "Describa su solicitud."
+  },
+  "returnComplete": {
+    "title": "Devolución del dispositivo defectuoso"
   },
   "basicInformationsReturn": {
     "title": "Información básica",

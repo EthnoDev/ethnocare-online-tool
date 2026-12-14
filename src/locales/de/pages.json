@@ -143,7 +143,12 @@
     "refund": "Rückerstattung",
     "refundNote": "*Bitte beachten Sie, dass eine Rückerstattung nur vom ursprünglichen Kaufort ausgestellt werden kann",
     "otherRequest": "Andere Anfrage",
-    "otherRequestDescription": "Beschreiben Sie Ihre Anfrage"
+    "otherRequestDescription": "Beschreiben Sie Ihre Anfrage",
+    "otherRequestPlaceholder": "Beispielnachricht...",
+    "otherRequestRequired": "Bitte beschreiben Sie Ihre Anfrage."
+  },
+  "returnComplete": {
+    "title": "Rücksendung des defekten Produkts"
   },
   "basicInformationsReturn": {
     "title": "Grundinformationen",

@@ -138,7 +138,12 @@
     "refund": "Refund",
     "refundNote": "*Please note that the refund can only be issued by the original place of purchase",
     "otherRequest": "Other Request",
-    "otherRequestDescription": "Describe your request"
+    "otherRequestDescription": "Describe your request",
+    "otherRequestPlaceholder": "Example message...",
+    "otherRequestRequired": "Please describe your request."
+  },
+  "returnComplete": {
+    "title": "Returning the Defective Device"
   },
   "basicInformationsReturn": {
     "title": "Basic Informations",

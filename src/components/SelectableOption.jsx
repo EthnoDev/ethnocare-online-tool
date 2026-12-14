@@ -6,6 +6,7 @@ export default function SelectableOption({
   compact = false,
   fullWidth = false,
   variant = "outline", // "outline" | "solid"
+  disabled = false,
 }) {
   const sizeClasses = fullWidth
     ? "px-1 py-3 w-full"
@@ -14,7 +15,7 @@ export default function SelectableOption({
     : "px-3 py-3 w-[200px]";
 
   const base =
-    "cursor-pointer rounded-md text-center font-medium font-sans transition-all duration-200 border";
+    "rounded-md text-center font-medium font-sans transition-all duration-200 border";
 
   const outline =
     "bg-white text-black border-gray-300 hover:border-black";
@@ -30,7 +31,8 @@ export default function SelectableOption({
       <button
         type="button"
         onClick={onClick}
-        className={`${sizeClasses} ${base} ${
+        disabled={disabled}
+        className={`${sizeClasses} ${base} ${disabled ? "cursor-not-allowed" : "cursor-pointer"} ${
           variant === "solid"
             ? solid
             : selected
