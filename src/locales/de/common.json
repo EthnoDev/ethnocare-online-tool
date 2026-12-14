@@ -158,7 +158,7 @@
     "labelMessage": "Ihre Nachricht",
     "labelEmail": "Ihre E-Mail",
     "placeholderMessage": "Beispielnachricht…",
-    "placeholderEmail": "beispiel@email.com",
+    "placeholderEmail": "Beispiel@email.com",
 
     "errorMessageRequired": "Bitte geben Sie eine Nachricht ein.",
     "errorEmailRequired": "Bitte geben Sie eine E-Mail ein.",

@@ -158,7 +158,7 @@
     "labelMessage": "Tu mensaje",
     "labelEmail": "Tu correo electrónico",
     "placeholderMessage": "Ejemplo de mensaje…",
-    "placeholderEmail": "contacto@correo.com",
+    "placeholderEmail": "Contacto@correo.com",
 
     "errorMessageRequired": "Por favor, ingresa un mensaje.",
     "errorEmailRequired": "Por favor, ingresa un correo electrónico.",

@@ -109,7 +109,24 @@
     "cushion": "Cushion"
   },
   "customerInformationsReturn": {
-    "title": "Customer Informations"
+    "title": "Customer Informations",
+    "customerAddress": "Customer address",
+    "addressLine": "Address line",
+    "city": "City",
+    "stateProvinceRegion": "State/Province/Region",
+    "zipCode": "Zip code",
+    "country": "Country",
+    "contactInformation": "Contact information",
+    "email": "Email",
+    "emailPlaceholder": "Contact@mail.com",
+    "phoneNumber": "Phone number",
+    "addressLineRequired": "Please fill in the address line.",
+    "cityRequired": "Please fill in the city.",
+    "stateProvinceRegionRequired": "Please fill in the state/province/region.",
+    "zipCodeRequired": "Please fill in the zip code.",
+    "countryRequired": "Please fill in the country.",
+    "emailRequired": "Please fill in the email.",
+    "phoneNumberRequired": "Please fill in the phone number."
   },
   "basicInformationsReturn": {
     "title": "Basic Informations",

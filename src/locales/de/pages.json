@@ -114,7 +114,24 @@
     "cushion": "Cushion"
   },
   "customerInformationsReturn": {
-    "title": "Kundeninformationen"
+    "title": "Kundeninformationen",
+    "customerAddress": "Kundenadresse",
+    "addressLine": "Adresszeile",
+    "city": "Stadt",
+    "stateProvinceRegion": "Bundesland/Provinz/Region",
+    "zipCode": "Postleitzahl",
+    "country": "Land",
+    "contactInformation": "Kontaktinformationen",
+    "email": "E-Mail",
+    "emailPlaceholder": "Beispiel@email.com",
+    "phoneNumber": "Telefonnummer",
+    "addressLineRequired": "Bitte geben Sie die Adresszeile ein.",
+    "cityRequired": "Bitte geben Sie die Stadt ein.",
+    "stateProvinceRegionRequired": "Bitte geben Sie Bundesland/Provinz/Region ein.",
+    "zipCodeRequired": "Bitte geben Sie die Postleitzahl ein.",
+    "countryRequired": "Bitte geben Sie das Land ein.",
+    "emailRequired": "Bitte geben Sie die E-Mail-Adresse ein.",
+    "phoneNumberRequired": "Bitte geben Sie die Telefonnummer ein."
   },
   "basicInformationsReturn": {
     "title": "Grundinformationen",
