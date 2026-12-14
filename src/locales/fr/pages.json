@@ -135,7 +135,15 @@
   },
   "returnOptions": {
     "title": "Options de retour",
-    "description": "Sélectionnez votre option de retour"
+    "description": "Sélectionnez votre option de retour",
+    "productReplacement": "Remplacement du produit",
+    "productReplacementDescription": "Recevez un produit de remplacement.",
+    "otherOption": "Autre",
+    "otherOptionDescription": "Voir les autres options de retour",
+    "refund": "Remboursement",
+    "refundNote": "*Veuillez noter que le remboursement ne peut être effectué que par le lieu d'achat d'origine",
+    "otherRequest": "Autre demande",
+    "otherRequestDescription": "Décrivez votre demande"
   },
   "basicInformationsReturn": {
     "title": "Informations de base",

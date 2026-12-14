@@ -130,7 +130,15 @@
   },
   "returnOptions": {
     "title": "Return Options",
-    "description": "Select your return option"
+    "description": "Select your return option",
+    "productReplacement": "Product replacement",
+    "productReplacementDescription": "Receive a replacement product.",
+    "otherOption": "Other",
+    "otherOptionDescription": "View other return options",
+    "refund": "Refund",
+    "refundNote": "*Please note that the refund can only be issued by the original place of purchase",
+    "otherRequest": "Other Request",
+    "otherRequestDescription": "Describe your request"
   },
   "basicInformationsReturn": {
     "title": "Basic Informations",

@@ -135,7 +135,15 @@
   },
   "returnOptions": {
     "title": "Rückgabeoptionen",
-    "description": "Wählen Sie Ihre Rückgabeoption"
+    "description": "Wählen Sie Ihre Rückgabeoption",
+    "productReplacement": "Produktersatz",
+    "productReplacementDescription": "Erhalten Sie ein Ersatzprodukt.",
+    "otherOption": "Sonstiges",
+    "otherOptionDescription": "Weitere Rückgabeoptionen anzeigen",
+    "refund": "Rückerstattung",
+    "refundNote": "*Bitte beachten Sie, dass eine Rückerstattung nur vom ursprünglichen Kaufort ausgestellt werden kann",
+    "otherRequest": "Andere Anfrage",
+    "otherRequestDescription": "Beschreiben Sie Ihre Anfrage"
   },
   "basicInformationsReturn": {
     "title": "Grundinformationen",
