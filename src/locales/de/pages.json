@@ -153,7 +153,12 @@
     "addressLine1": "Suite 500, 240 Saint-Jacques",
     "addressLine2": "Street, Montreal, QC, Canada, H2Y 1L9",
     "commentsTitle": "Zusätzliche Anmerkungen und/oder Fragen",
-    "uploadPhoto": "Foto hochladen"
+    "uploadPhoto": "Foto hochladen",
+    "photoCountError": "Sie können bis zu 5 Fotos auswählen.",
+    "photoTypeError": "Bitte wählen Sie JPEG-, PNG- oder WebP-Fotos aus.",
+    "photoSizeError": "Jedes Foto darf höchstens 10 MB groß sein.",
+    "removePhoto": "{{name}} entfernen",
+    "removePhotoButton": "Entfernen"
   },
   "basicInformationsReturn": {
     "title": "Grundinformationen",

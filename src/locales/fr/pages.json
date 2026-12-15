@@ -153,7 +153,12 @@
     "addressLine1": "240 rue Saint-Jacques, bureau 500",
     "addressLine2": "Montréal, QC, Canada, H2Y 1L9",
     "commentsTitle": "Commentaires et/ou questions supplémentaires",
-    "uploadPhoto": "Téléverser une photo"
+    "uploadPhoto": "Téléverser une photo",
+    "photoCountError": "Vous pouvez sélectionner jusqu'à 5 photos.",
+    "photoTypeError": "Veuillez sélectionner des photos JPEG, PNG ou WebP.",
+    "photoSizeError": "Chaque photo doit avoir une taille maximale de 10 Mo.",
+    "removePhoto": "Retirer {{name}}",
+    "removePhotoButton": "Retirer"
   },
   "basicInformationsReturn": {
     "title": "Informations de base",
