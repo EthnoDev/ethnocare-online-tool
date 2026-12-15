@@ -148,7 +148,11 @@
     "otherRequestRequired": "Bitte beschreiben Sie Ihre Anfrage."
   },
   "returnComplete": {
-    "title": "Rücksendung des defekten Produkts"
+    "title": "Rücksendung des defekten Produkts",
+    "addressIntroduction": "Alle zurückgesendeten Produkte sollten an die folgende Adresse geschickt werden:",
+    "addressLine1": "Suite 500, 240 Saint-Jacques",
+    "addressLine2": "Street, Montreal, QC, Canada, H2Y 1L9",
+    "commentsTitle": "Zusätzliche Anmerkungen und/oder Fragen"
   },
   "basicInformationsReturn": {
     "title": "Grundinformationen",

@@ -148,7 +148,11 @@
     "otherRequestRequired": "Veuillez décrire votre demande."
   },
   "returnComplete": {
-    "title": "Retour du dispositif défectueux"
+    "title": "Retour du dispositif défectueux",
+    "addressIntroduction": "Tous les produits retournés doivent être envoyés à l'adresse suivante :",
+    "addressLine1": "240 rue Saint-Jacques, bureau 500",
+    "addressLine2": "Montréal, QC, Canada, H2Y 1L9",
+    "commentsTitle": "Commentaires et/ou questions supplémentaires"
   },
   "basicInformationsReturn": {
     "title": "Informations de base",

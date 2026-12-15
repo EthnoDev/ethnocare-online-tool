@@ -148,7 +148,11 @@
     "otherRequestRequired": "Describa su solicitud."
   },
   "returnComplete": {
-    "title": "Devolución del dispositivo defectuoso"
+    "title": "Devolución del dispositivo defectuoso",
+    "addressIntroduction": "Todos los productos devueltos deben enviarse a la siguiente dirección:",
+    "addressLine1": "Suite 500, 240 Saint-Jacques",
+    "addressLine2": "Street, Montreal, QC, Canada, H2Y 1L9",
+    "commentsTitle": "Comentarios y/o preguntas adicionales"
   },
   "basicInformationsReturn": {
     "title": "Información básica",

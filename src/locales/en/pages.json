@@ -143,7 +143,11 @@
     "otherRequestRequired": "Please describe your request."
   },
   "returnComplete": {
-    "title": "Returning the Defective Device"
+    "title": "Returning the Defective Device",
+    "addressIntroduction": "All returned products should be sent to the following address:",
+    "addressLine1": "Suite 500, 240 Saint-Jacques",
+    "addressLine2": "Street, Montreal, QC, Canada, H2Y 1L9",
+    "commentsTitle": "Additional Comments and/or Questions"
   },
   "basicInformationsReturn": {
     "title": "Basic Informations",
