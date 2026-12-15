@@ -71,7 +71,11 @@
       "day": "Dritter Teil der Chargennummer"
     }
   },
-  "overlayIdentifyProblemReturn": { "title": "Problem identifizieren" },
+  "overlayIdentifyProblemReturn": {
+    "title": "Problem identifizieren",
+    "description": "Wählen Sie das Problem mit Ihrem Produkt aus",
+    "multipleOptions": "(Sie können mehrere Optionen auswählen)"
+  },
   "overlayLeakTestingReturn": { "title": "Dichtigkeitstest" },
   "overlayAdditionalInformationReturn": { "title": "Zusätzliche Informationen" },
   "productInformationsUnderlayReturn": {

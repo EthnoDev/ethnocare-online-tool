@@ -66,7 +66,11 @@
       "day": "Lot number third part"
     }
   },
-  "overlayIdentifyProblemReturn": { "title": "Identify the Problem" },
+  "overlayIdentifyProblemReturn": {
+    "title": "Identify the Problem",
+    "description": "Select the issue with your product",
+    "multipleOptions": "(You may select several options)"
+  },
   "overlayLeakTestingReturn": { "title": "Leak Testing" },
   "overlayAdditionalInformationReturn": { "title": "Additional Information" },
   "productInformationsUnderlayReturn": {

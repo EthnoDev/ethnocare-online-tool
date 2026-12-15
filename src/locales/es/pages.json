@@ -71,7 +71,11 @@
       "day": "Tercera parte del número de lote"
     }
   },
-  "overlayIdentifyProblemReturn": { "title": "Identificar el problema" },
+  "overlayIdentifyProblemReturn": {
+    "title": "Identificar el problema",
+    "description": "Seleccione el problema con su producto",
+    "multipleOptions": "(Puede seleccionar varias opciones)"
+  },
   "overlayLeakTestingReturn": { "title": "Prueba de fugas" },
   "overlayAdditionalInformationReturn": { "title": "Información adicional" },
   "productInformationsUnderlayReturn": {

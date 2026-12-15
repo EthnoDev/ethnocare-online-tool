@@ -71,7 +71,11 @@
       "day": "Troisième partie du numéro de lot"
     }
   },
-  "overlayIdentifyProblemReturn": { "title": "Identifier le problème" },
+  "overlayIdentifyProblemReturn": {
+    "title": "Identifier le problème",
+    "description": "Sélectionnez le problème avec votre produit",
+    "multipleOptions": "(Vous pouvez sélectionner plusieurs options)"
+  },
   "overlayLeakTestingReturn": { "title": "Test d'étanchéité" },
   "overlayAdditionalInformationReturn": { "title": "Informations supplémentaires" },
   "productInformationsUnderlayReturn": {
