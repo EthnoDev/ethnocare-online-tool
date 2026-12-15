@@ -152,7 +152,8 @@
     "addressIntroduction": "Todos los productos devueltos deben enviarse a la siguiente dirección:",
     "addressLine1": "Suite 500, 240 Saint-Jacques",
     "addressLine2": "Street, Montreal, QC, Canada, H2Y 1L9",
-    "commentsTitle": "Comentarios y/o preguntas adicionales"
+    "commentsTitle": "Comentarios y/o preguntas adicionales",
+    "uploadPhoto": "Subir foto"
   },
   "basicInformationsReturn": {
     "title": "Información básica",

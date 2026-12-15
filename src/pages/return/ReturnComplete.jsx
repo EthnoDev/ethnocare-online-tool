@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../components/PageWrapper";
 import SelectableOption from "../../components/SelectableOption";
+import imageLogo from "../../assets/image-logo.svg";
 
 export default function ReturnComplete() {
   const { t } = useTranslation(["pages", "common"]);
@@ -34,7 +35,25 @@ export default function ReturnComplete() {
             rows={5}
             className="mt-2 block w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm outline-none placeholder-gray-400 hover:border-black focus:border-transparent focus:ring-2 focus:ring-[#090C41]"
           />
-          <div className="mt-3 flex justify-end">
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              className="group ml-2 inline-flex cursor-pointer items-center gap-2 text-base text-[#9C9C9C] hover:text-black active:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            >
+              <span
+                aria-hidden="true"
+                className="h-[21px] w-[17px] shrink-0 bg-current group-active:drop-shadow-[0_0_1px_currentColor]"
+                style={{
+                  maskImage: `url("${imageLogo}")`,
+                  maskRepeat: "no-repeat",
+                  maskSize: "contain",
+                  WebkitMaskImage: `url("${imageLogo}")`,
+                  WebkitMaskRepeat: "no-repeat",
+                  WebkitMaskSize: "contain",
+                }}
+              />
+              {t("returnComplete.uploadPhoto")}
+            </button>
             <div>
               <SelectableOption label={t("common:contactForm.buttonSend")} compact disabled />
             </div>

@@ -152,7 +152,8 @@
     "addressIntroduction": "Alle zurückgesendeten Produkte sollten an die folgende Adresse geschickt werden:",
     "addressLine1": "Suite 500, 240 Saint-Jacques",
     "addressLine2": "Street, Montreal, QC, Canada, H2Y 1L9",
-    "commentsTitle": "Zusätzliche Anmerkungen und/oder Fragen"
+    "commentsTitle": "Zusätzliche Anmerkungen und/oder Fragen",
+    "uploadPhoto": "Foto hochladen"
   },
   "basicInformationsReturn": {
     "title": "Grundinformationen",
