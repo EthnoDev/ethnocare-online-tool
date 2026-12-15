@@ -74,7 +74,17 @@
   "overlayIdentifyProblemReturn": {
     "title": "Identifier le problème",
     "description": "Sélectionnez le problème avec votre produit",
-    "multipleOptions": "(Vous pouvez sélectionner plusieurs options)"
+    "multipleOptions": "(Vous pouvez sélectionner plusieurs options)",
+    "unknownSkip": "Inconnu, passer",
+    "selectionRequired": "Veuillez sélectionner au moins un problème.",
+    "options": {
+      "pressurePoints": "Point(s) de pression",
+      "rotates": "Tourne",
+      "slidesUp": "Glisse vers le haut",
+      "slidesDown": "Glisse vers le bas",
+      "tooLong": "Trop long",
+      "tooShort": "Trop court"
+    }
   },
   "overlayLeakTestingReturn": { "title": "Test d'étanchéité" },
   "overlayAdditionalInformationReturn": { "title": "Informations supplémentaires" },

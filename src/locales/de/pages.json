@@ -74,7 +74,17 @@
   "overlayIdentifyProblemReturn": {
     "title": "Problem identifizieren",
     "description": "Wählen Sie das Problem mit Ihrem Produkt aus",
-    "multipleOptions": "(Sie können mehrere Optionen auswählen)"
+    "multipleOptions": "(Sie können mehrere Optionen auswählen)",
+    "unknownSkip": "Unbekannt, überspringen",
+    "selectionRequired": "Bitte wählen Sie mindestens ein Problem aus.",
+    "options": {
+      "pressurePoints": "Druckpunkt(e)",
+      "rotates": "Dreht sich",
+      "slidesUp": "Rutscht nach oben",
+      "slidesDown": "Rutscht nach unten",
+      "tooLong": "Zu lang",
+      "tooShort": "Zu kurz"
+    }
   },
   "overlayLeakTestingReturn": { "title": "Dichtigkeitstest" },
   "overlayAdditionalInformationReturn": { "title": "Zusätzliche Informationen" },

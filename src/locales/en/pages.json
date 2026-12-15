@@ -69,7 +69,17 @@
   "overlayIdentifyProblemReturn": {
     "title": "Identify the Problem",
     "description": "Select the issue with your product",
-    "multipleOptions": "(You may select several options)"
+    "multipleOptions": "(You may select several options)",
+    "unknownSkip": "Unknown, skip",
+    "selectionRequired": "Please select at least one issue.",
+    "options": {
+      "pressurePoints": "Pressure point(s)",
+      "rotates": "Rotates",
+      "slidesUp": "Slides upward",
+      "slidesDown": "Slides downward",
+      "tooLong": "Too long",
+      "tooShort": "Too short"
+    }
   },
   "overlayLeakTestingReturn": { "title": "Leak Testing" },
   "overlayAdditionalInformationReturn": { "title": "Additional Information" },
