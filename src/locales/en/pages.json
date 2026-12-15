@@ -58,12 +58,17 @@
     "sizeRequired": "Please select the Overlay size.",
     "lotNumberTitle": "Overlay lot number",
     "lotNumberRequired": "Please complete all parts of the Overlay lot number.",
+    "reasonUnavailable": "The return reason is unavailable. Please enter it again.",
+    "returnToBasicInformation": "Return to basic information",
     "lotNumberParts": {
       "year": "Lot number first part",
       "month": "Lot number second part",
       "day": "Lot number third part"
     }
   },
+  "overlayIdentifyProblemReturn": { "title": "Identify the Problem" },
+  "overlayLeakTestingReturn": { "title": "Leak Testing" },
+  "overlayAdditionalInformationReturn": { "title": "Additional Information" },
   "productInformationsUnderlayReturn": {
     "title": "Product Informations",
     "description": "You can access the requested information by flipping the product inside out",

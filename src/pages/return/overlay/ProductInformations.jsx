@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, useNavigate } from "react-router-dom";
 import PageWrapper from "../../../components/PageWrapper";
 import DropdownSection from "../../../components/DropdownSection";
 import SelectableOption from "../../../components/SelectableOption";
@@ -20,19 +21,56 @@ const overlaySizes = {
   ],
 };
 
+const reasonRoutes = new Map([
+  ["badFit", "/return/overlay/identify-problem"],
+  ["airLeak", "/return/overlay/leak-testing"],
+  ["fabricTear", "/return/overlay/additional-information"],
+  ["tornHandle", "/return/overlay/additional-information"],
+  ["bladderBulge", "/return/overlay/additional-information"],
+  ["trialReturn", "/return/overlay/additional-information"],
+  ["other", "/return/overlay/additional-information"],
+  ["incorrectProduct", "/return/customer-information"],
+  ["orderError", "/return/customer-information"],
+]);
+
 export default function ProductInformationOverlay() {
   const { t } = useTranslation(["pages", "common"]);
+  const navigate = useNavigate();
   const [productVersion, setProductVersion] = useState("");
   const [productVersionError, setProductVersionError] = useState(false);
   const [overlaySize, setOverlaySize] = useState("");
   const [overlayLotNumber, setOverlayLotNumber] = useState({ year: "", month: "", day: "" });
   const [confirmAttempted, setConfirmAttempted] = useState(false);
+  const [reasonError, setReasonError] = useState(false);
+  const [isContinuing, setIsContinuing] = useState(false);
+  const navigationTimerRef = useRef(null);
   const lotNumberPrefix = { OV: "OV", OVTF: "OV(TF)" }[productVersion] || "";
   const lotNumberIncomplete = confirmAttempted && Object.values(overlayLotNumber).some((part) => !part);
 
+  useEffect(() => () => clearTimeout(navigationTimerRef.current), []);
+
   const handleConfirm = () => {
+    if (isContinuing) return;
     setConfirmAttempted(true);
     setProductVersionError(!productVersion);
+    setReasonError(false);
+    if (!productVersion || !overlaySize || Object.values(overlayLotNumber).some((part) => !part)) return;
+
+    let answers;
+    try {
+      answers = JSON.parse(localStorage.getItem("return_answers"));
+    } catch (error) {
+      if (!(error instanceof SyntaxError) && !(error instanceof DOMException && error.name === "SecurityError")) throw error;
+      setReasonError(true);
+      return;
+    }
+    const destination = answers?.product === "Overlay" ? reasonRoutes.get(answers.return_reason) : undefined;
+    if (!destination) {
+      setReasonError(true);
+      return;
+    }
+    setIsContinuing(true);
+    navigationTimerRef.current = setTimeout(() => navigate(destination), 200);
   };
 
   return (
@@ -136,7 +174,15 @@ export default function ProductInformationOverlay() {
           )}
         </fieldset>
         <div className="mt-10" />
-        <SelectableOption label={t("common:cta.confirm")} onClick={handleConfirm} />
+        <SelectableOption label={t("common:cta.confirm")} selected={isContinuing} onClick={handleConfirm} />
+        {reasonError && (
+          <p className="mt-2 text-center text-sm text-red-600" role="alert">
+            {t("productInformationsOverlayReturn.reasonUnavailable")}{" "}
+            <Link to="/return/basic-information" className="underline">
+              {t("productInformationsOverlayReturn.returnToBasicInformation")}
+            </Link>
+          </p>
+        )}
       </div>
     </PageWrapper>
   );

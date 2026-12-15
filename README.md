@@ -63,7 +63,11 @@ documents.
   browser localStorage under `return_answers`, and the user proceeds to the
   product-specific information page with guidance and an image showing where to
   find the requested information on the selected product.
-  The remaining return flow is not yet available.
+  Overlay product information routes bad fit to Identify the Problem, air leak
+  to Leak Testing, fabric tear, torn handle, bladder bulge, trial return, and
+  other to Additional Information, and incorrect product or order error to
+  Customer Information. The three Overlay-specific destination pages are
+  placeholders.
 
 ### Languages and supporting tools
 

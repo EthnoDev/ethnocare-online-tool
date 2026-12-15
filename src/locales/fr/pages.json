@@ -63,12 +63,17 @@
     "sizeRequired": "Veuillez sélectionner la taille de l'Overlay.",
     "lotNumberTitle": "Numéro de lot de l'Overlay",
     "lotNumberRequired": "Veuillez remplir toutes les parties du numéro de lot de l'Overlay.",
+    "reasonUnavailable": "La raison du retour n'est pas disponible. Veuillez la saisir à nouveau.",
+    "returnToBasicInformation": "Retour aux informations de base",
     "lotNumberParts": {
       "year": "Première partie du numéro de lot",
       "month": "Deuxième partie du numéro de lot",
       "day": "Troisième partie du numéro de lot"
     }
   },
+  "overlayIdentifyProblemReturn": { "title": "Identifier le problème" },
+  "overlayLeakTestingReturn": { "title": "Test d'étanchéité" },
+  "overlayAdditionalInformationReturn": { "title": "Informations supplémentaires" },
   "productInformationsUnderlayReturn": {
     "title": "Informations sur le produit",
     "description": "Vous pouvez accéder aux informations demandées en retournant le produit à l'envers",
