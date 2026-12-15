@@ -87,7 +87,10 @@
     }
   },
   "overlayLeakTestingReturn": { "title": "Dichtigkeitstest" },
-  "overlayAdditionalInformationReturn": { "title": "Zusätzliche Informationen" },
+  "overlayAdditionalInformationReturn": {
+    "title": "Zusätzliche Informationen",
+    "description": "Befinden sich bei normaler Nutzung Luftkammern außerhalb des Prothesenschafts?"
+  },
   "productInformationsUnderlayReturn": {
     "title": "Produktinformationen",
     "description": "Die angeforderten Informationen finden Sie, indem Sie das Produkt auf links drehen",

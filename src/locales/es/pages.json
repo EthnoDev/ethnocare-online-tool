@@ -87,7 +87,10 @@
     }
   },
   "overlayLeakTestingReturn": { "title": "Prueba de fugas" },
-  "overlayAdditionalInformationReturn": { "title": "Información adicional" },
+  "overlayAdditionalInformationReturn": {
+    "title": "Información adicional",
+    "description": "¿Hay alguna celda de aire fuera del encaje durante el uso normal?"
+  },
   "productInformationsUnderlayReturn": {
     "title": "Información del producto",
     "description": "Puede acceder a la información solicitada volteando el producto del revés",

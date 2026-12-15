@@ -87,7 +87,10 @@
     }
   },
   "overlayLeakTestingReturn": { "title": "Test d'étanchéité" },
-  "overlayAdditionalInformationReturn": { "title": "Informations supplémentaires" },
+  "overlayAdditionalInformationReturn": {
+    "title": "Informations supplémentaires",
+    "description": "Y a-t-il des cellules d'air à l'extérieur de l'emboîture lors d'une utilisation normale?"
+  },
   "productInformationsUnderlayReturn": {
     "title": "Informations sur le produit",
     "description": "Vous pouvez accéder aux informations demandées en retournant le produit à l'envers",

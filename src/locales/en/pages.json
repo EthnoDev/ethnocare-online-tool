@@ -82,7 +82,10 @@
     }
   },
   "overlayLeakTestingReturn": { "title": "Leak Testing" },
-  "overlayAdditionalInformationReturn": { "title": "Additional Information" },
+  "overlayAdditionalInformationReturn": {
+    "title": "Additional Information",
+    "description": "Are there any air cells outside the socket during normal use?"
+  },
   "productInformationsUnderlayReturn": {
     "title": "Product Informations",
     "description": "You can access the requested information by flipping the product inside out",
