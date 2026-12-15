@@ -276,7 +276,7 @@ export default function ThicknessSelection() {
         </p>
 
         {/* 6. Confirm Button */}
-        <div className="mt-10 w-70 mx-auto [&>div]:items-stretch [&_button]:w-full">
+        <div className="mt-10">
           <SelectableOption
             label={t("common:cta.confirm")}
             selected={confirmSelected}

@@ -122,7 +122,7 @@ export default function Length() {
         {/* 4. Horizontal Options */}
         <div className="mt-8 flex items-center justify-center">
           {/* Left Option: Dynamic (Small for Silicone, Home for Gel) - Outline Style */}
-          <div className="flex-1">
+          <div className="min-w-0 flex-1 [&_button]:max-w-full">
             <SelectableOption
               selected={selectedOption === (isSilicone ? "small" : "home")}
               onClick={handleLeftSelect}
@@ -130,14 +130,8 @@ export default function Length() {
             />
           </div>
 
-          {/* Right Option: Always Confirm - Styled with Buy Now colors */}
-          <div className={`flex-1 [&_button]:text-white [&_button]:transition-all ${
-            selectedOption === "confirm"
-              ? "[&_button]:bg-[#090C41] [&_button]:border-[#090C41]"
-              : "[&_button]:bg-black [&_button]:border-black hover:[&_button]:bg-[#090C41]"
-          }`}>
+          <div className="min-w-0 flex-1 [&_button]:max-w-full">
             <SelectableOption
-              variant="solid"
               selected={selectedOption === "confirm"}
               onClick={handleConfirmSelect}
               label={t("common:cta.confirm")}
