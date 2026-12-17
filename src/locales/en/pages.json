@@ -84,7 +84,12 @@
   "overlayLeakTestingReturn": { "title": "Leak Testing" },
   "overlayAdditionalInformationReturn": {
     "title": "Additional Information",
-    "description": "Are there any air cells outside the socket during normal use?"
+    "description": "Are there any air cells outside the socket during normal use?",
+    "noCellsAlt": "No air cells outside the socket",
+    "cellsOutsideAlt": "Air cells outside the socket",
+    "cellsOutsideDescription": "Here's an example of air cells outside the socket (usually in the back).",
+    "yes": "Yes",
+    "no": "No"
   },
   "productInformationsUnderlayReturn": {
     "title": "Product Informations",

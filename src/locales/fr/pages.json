@@ -89,7 +89,12 @@
   "overlayLeakTestingReturn": { "title": "Test d'étanchéité" },
   "overlayAdditionalInformationReturn": {
     "title": "Informations supplémentaires",
-    "description": "Y a-t-il des cellules d'air à l'extérieur de l'emboîture lors d'une utilisation normale?"
+    "description": "Y a-t-il des cellules d'air à l'extérieur de l'emboîture lors d'une utilisation normale?",
+    "noCellsAlt": "Aucune cellule d'air à l'extérieur de l'emboîture",
+    "cellsOutsideAlt": "Cellules d'air à l'extérieur de l'emboîture",
+    "cellsOutsideDescription": "Voici un exemple de cellules d'air à l'extérieur de l'emboîture (généralement à l'arrière).",
+    "yes": "Oui",
+    "no": "Non"
   },
   "productInformationsUnderlayReturn": {
     "title": "Informations sur le produit",
