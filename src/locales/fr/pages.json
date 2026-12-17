@@ -90,6 +90,10 @@
   "overlayAdditionalInformationReturn": {
     "title": "Informations supplémentaires",
     "description": "Y a-t-il des cellules d'air à l'extérieur de l'emboîture lors d'une utilisation normale?",
+    "componentsDescription": "La pompe intégrée et la valve étaient-elles à l'extérieur de l'emboîture lors d'une utilisation normale?",
+    "valveUntouchedAlt": "Pompe et valve dégagées de l'emboîture",
+    "valveTouchedAlt": "Valve en contact avec l'emboîture",
+    "valveTouchedDescription": "Voici un exemple de composants à l'intérieur de l'emboîture, ce qui peut entraîner une défaillance prématurée du produit.",
     "noCellsAlt": "Aucune cellule d'air à l'extérieur de l'emboîture",
     "cellsOutsideAlt": "Cellules d'air à l'extérieur de l'emboîture",
     "cellsOutsideDescription": "Voici un exemple de cellules d'air à l'extérieur de l'emboîture (généralement à l'arrière).",

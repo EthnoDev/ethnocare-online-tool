@@ -90,6 +90,10 @@
   "overlayAdditionalInformationReturn": {
     "title": "Información adicional",
     "description": "¿Hay alguna celda de aire fuera del encaje durante el uso normal?",
+    "componentsDescription": "¿Estaban la bomba integrada y la válvula fuera del encaje durante el uso habitual?",
+    "valveUntouchedAlt": "Bomba y válvula sin contacto con el encaje",
+    "valveTouchedAlt": "Válvula en contacto con el encaje",
+    "valveTouchedDescription": "Este es un ejemplo de componentes dentro del encaje, lo que puede provocar un fallo prematuro del producto.",
     "noCellsAlt": "Ninguna celda de aire fuera del encaje",
     "cellsOutsideAlt": "Celdas de aire fuera del encaje",
     "cellsOutsideDescription": "Este es un ejemplo de celdas de aire fuera del encaje (generalmente en la parte posterior).",

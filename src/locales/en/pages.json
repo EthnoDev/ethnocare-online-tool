@@ -85,6 +85,10 @@
   "overlayAdditionalInformationReturn": {
     "title": "Additional Information",
     "description": "Are there any air cells outside the socket during normal use?",
+    "componentsDescription": "Were the integrated pump and valve outside the socket during regular use?",
+    "valveUntouchedAlt": "Pump and valve clear of the socket",
+    "valveTouchedAlt": "Valve touching the socket",
+    "valveTouchedDescription": "Here's an example of the components inside the socket that can cause premature failure of the product.",
     "noCellsAlt": "No air cells outside the socket",
     "cellsOutsideAlt": "Air cells outside the socket",
     "cellsOutsideDescription": "Here's an example of air cells outside the socket (usually in the back).",

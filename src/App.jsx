@@ -70,6 +70,7 @@ import ProductInformationOverlay from "./pages/return/overlay/ProductInformation
 import IdentifyProblemOverlay from "./pages/return/overlay/IdentifyProblem";
 import LeakTestingOverlay from "./pages/return/overlay/LeakTesting";
 import AdditionalInformationOverlay from "./pages/return/overlay/AdditionalInformation";
+import AdditionalInformation2Overlay from "./pages/return/overlay/AdditionalInformation2";
 import ProductInformationUnderlay from "./pages/return/underlay/ProductInformations";
 import ProductInformationLiner from "./pages/return/liner/ProductInformations";
 
@@ -88,6 +89,7 @@ function AnimatedRoutes() {
         <Route path="/return/overlay/identify-problem" element={<IdentifyProblemOverlay />} />
         <Route path="/return/overlay/leak-testing" element={<LeakTestingOverlay />} />
         <Route path="/return/overlay/additional-information" element={<AdditionalInformationOverlay />} />
+        <Route path="/return/overlay/additional-information-2" element={<AdditionalInformation2Overlay />} />
         <Route path="/return/underlay/product-information" element={<ProductInformationUnderlay />} />
         <Route path="/return/liner/product-information" element={<ProductInformationLiner />} />
         <Route path="/distributors" element={<Navigate to="/distributors/product" replace />} />

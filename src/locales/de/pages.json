@@ -90,6 +90,10 @@
   "overlayAdditionalInformationReturn": {
     "title": "Zusätzliche Informationen",
     "description": "Befinden sich bei normaler Nutzung Luftkammern außerhalb des Prothesenschafts?",
+    "componentsDescription": "Befanden sich die integrierte Pumpe und das Ventil bei normaler Nutzung außerhalb des Prothesenschafts?",
+    "valveUntouchedAlt": "Pumpe und Ventil ohne Kontakt zum Prothesenschaft",
+    "valveTouchedAlt": "Ventil in Kontakt mit dem Prothesenschaft",
+    "valveTouchedDescription": "Hier sehen Sie ein Beispiel für Komponenten innerhalb des Prothesenschafts, was zu einem vorzeitigen Ausfall des Produkts führen kann.",
     "noCellsAlt": "Keine Luftkammern außerhalb des Prothesenschafts",
     "cellsOutsideAlt": "Luftkammern außerhalb des Prothesenschafts",
     "cellsOutsideDescription": "Hier sehen Sie ein Beispiel für Luftkammern außerhalb des Prothesenschafts (in der Regel auf der Rückseite).",

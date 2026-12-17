@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import PageWrapper from "../../../components/PageWrapper";
 import SelectableOption from "../../../components/SelectableOption";
 import noCells from "../../../assets/additionalInfo/noCells.png";
@@ -9,7 +9,21 @@ import cellsOutside from "../../../assets/additionalInfo/cellsOutside.png";
 export default function AdditionalInformation() {
   const { t } = useTranslation("pages");
   const { state } = useLocation();
+  const navigate = useNavigate();
   const [selected, setSelected] = useState(null);
+  const navigationTimerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(navigationTimerRef.current), []);
+
+  const handleSelect = (answer) => {
+    if (navigationTimerRef.current !== null) return;
+    setSelected(answer);
+    navigationTimerRef.current = setTimeout(() => {
+      navigate("/return/overlay/additional-information-2", {
+        state: { ...state, airCellsOutside: answer },
+      });
+    }, 200);
+  };
 
   return (
     <PageWrapper
@@ -45,7 +59,7 @@ export default function AdditionalInformation() {
               compact
               label={t("overlayAdditionalInformationReturn.yes")}
               selected={selected === "yes"}
-              onClick={() => setSelected("yes")}
+              onClick={() => handleSelect("yes")}
             />
           </div>
           <div className="flex-1 [&_button]:w-28">
@@ -53,7 +67,7 @@ export default function AdditionalInformation() {
               compact
               label={t("overlayAdditionalInformationReturn.no")}
               selected={selected === "no"}
-              onClick={() => setSelected("no")}
+              onClick={() => handleSelect("no")}
             />
           </div>
         </div>
