@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
+import YouTubeEmbed from "../../../components/YouTubeEmbed";
+import ExclamationIcon from "../../../assets/exclamation.svg";
 
 export default function LeakTesting() {
   const { t } = useTranslation("pages");
@@ -10,6 +12,32 @@ export default function LeakTesting() {
         <h1 className="text-3xl font-bold text-center text-slate-900 leading-tight">
           {t("overlayLeakTestingReturn.title")}
         </h1>
+        <p className="mt-3 text-center text-base text-slate-500">
+          {t("overlayLeakTestingReturn.description")}
+        </p>
+        <YouTubeEmbed
+          videoId="5hTt8cSpexo"
+          title={t("overlayLeakTestingReturn.title")}
+          className="mt-8"
+        />
+        <div className="w-full max-w-sm mx-auto mt-6">
+          <div className="border border-gray-200 rounded-xl p-4 bg-gray-200/80">
+            <div className="flex items-start gap-3 text-left">
+              <img src={ExclamationIcon} alt="" className="shrink-0 w-5 h-5" />
+              <div className="flex-1">
+                <p className="text-base font-bold text-slate-900 leading-tight">
+                  {t("overlayLeakTestingReturn.noticeTitle")}
+                </p>
+                <p className="mt-3 text-sm text-slate-600 leading-snug">
+                  {t("overlayLeakTestingReturn.noticeDescription")}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p className="mt-4 text-center text-base text-slate-500">
+          {t("overlayLeakTestingReturn.selectDefectiveArea")}
+        </p>
       </div>
     </PageWrapper>
   );
