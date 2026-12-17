@@ -100,6 +100,12 @@
       "unknown": "Unbekannt"
     }
   },
+  "overlayPumpMaintenanceReturn": {
+    "title": "Pumpenwartung",
+    "description": "Sie können versuchen, das Problem durch eine Wartung der Pumpe zu beheben",
+    "instructions": "Wenn Sie dies zum ersten Mal durchführen, reinigen Sie die Pumpe und verwenden Sie das Overlay anschließend 2 bis 3 Tage lang. Wenn das Problem weiterhin besteht, senden Sie uns das Produkt zurück.",
+    "continueReturn": "Rückgabe fortsetzen"
+  },
   "overlayAdditionalInformationReturn": {
     "title": "Zusätzliche Informationen",
     "description": "Befinden sich bei normaler Nutzung Luftkammern außerhalb des Prothesenschafts?",

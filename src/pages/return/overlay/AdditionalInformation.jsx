@@ -28,8 +28,8 @@ export default function AdditionalInformation() {
   return (
     <PageWrapper
       showBack={true}
-      backTo={state?.fromIdentifyProblem ? -1 : "/return/overlay/product-information"}
-      backFallback="/return/overlay/product-information"
+      backTo={state?.fromIdentifyProblem || state?.fromLeakTesting || state?.fromPumpMaintenance ? -1 : "/return/overlay/product-information"}
+      backFallback={state?.fromPumpMaintenance ? "/return/overlay/pump-maintenance" : "/return/overlay/product-information"}
     >
       <div className="w-full max-w-sm">
         <h1 className="text-3xl font-bold text-center text-slate-900 leading-tight">

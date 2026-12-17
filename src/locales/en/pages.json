@@ -95,6 +95,12 @@
       "unknown": "Unknown"
     }
   },
+  "overlayPumpMaintenanceReturn": {
+    "title": "Pump Maintenance",
+    "description": "You may try to perform a pump maintenance to solve your issue",
+    "instructions": "If you perform this for the first time clean the pump, then use the Overlay for 2-3 days. If the problem persists return us the product.",
+    "continueReturn": "Continue the return process"
+  },
   "overlayAdditionalInformationReturn": {
     "title": "Additional Information",
     "description": "Are there any air cells outside the socket during normal use?",

@@ -100,6 +100,12 @@
       "unknown": "Desconocido"
     }
   },
+  "overlayPumpMaintenanceReturn": {
+    "title": "Mantenimiento de la bomba",
+    "description": "Puede intentar realizar el mantenimiento de la bomba para resolver su problema",
+    "instructions": "Si realiza este procedimiento por primera vez, limpie la bomba y luego use el Overlay durante 2 a 3 días. Si el problema persiste, devuélvanos el producto.",
+    "continueReturn": "Continuar con la devolución"
+  },
   "overlayAdditionalInformationReturn": {
     "title": "Información adicional",
     "description": "¿Hay alguna celda de aire fuera del encaje durante el uso normal?",

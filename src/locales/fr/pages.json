@@ -100,6 +100,12 @@
       "unknown": "Inconnu"
     }
   },
+  "overlayPumpMaintenanceReturn": {
+    "title": "Entretien de la pompe",
+    "description": "Vous pouvez essayer d'effectuer un entretien de la pompe pour résoudre votre problème",
+    "instructions": "Si vous effectuez cette opération pour la première fois, nettoyez la pompe, puis utilisez l'Overlay pendant 2 à 3 jours. Si le problème persiste, retournez-nous le produit.",
+    "continueReturn": "Continuer le processus de retour"
+  },
   "overlayAdditionalInformationReturn": {
     "title": "Informations supplémentaires",
     "description": "Y a-t-il des cellules d'air à l'extérieur de l'emboîture lors d'une utilisation normale?",

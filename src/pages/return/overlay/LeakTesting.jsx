@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router-dom";
 import PageWrapper from "../../../components/PageWrapper";
 import SelectableOption from "../../../components/SelectableOption";
 import SelectableOption2 from "../../../components/SelectableOption2";
@@ -10,8 +11,32 @@ const defectiveAreas = ["pump", "valve", "bladder", "unknown"];
 
 export default function LeakTesting() {
   const { t } = useTranslation(["pages", "common"]);
+  const { state } = useLocation();
+  const navigate = useNavigate();
   const [selectedAreas, setSelectedAreas] = useState([]);
   const [selectionError, setSelectionError] = useState(false);
+  const [isContinuing, setIsContinuing] = useState(false);
+  const navigationTimerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(navigationTimerRef.current), []);
+
+  const handleConfirm = () => {
+    if (navigationTimerRef.current !== null) return;
+    if (selectedAreas.length === 0) {
+      setSelectionError(true);
+      return;
+    }
+
+    setIsContinuing(true);
+    const destination = selectedAreas.includes("pump")
+      ? "/return/overlay/pump-maintenance"
+      : "/return/overlay/additional-information";
+    navigationTimerRef.current = setTimeout(() => {
+      navigate(destination, {
+        state: { ...state, fromLeakTesting: true, selectedAreas },
+      });
+    }, 200);
+  };
 
   return (
     <PageWrapper showBack={true} backTo="/return/overlay/product-information">
@@ -52,6 +77,7 @@ export default function LeakTesting() {
               label={t(`overlayLeakTestingReturn.areas.${area}`)}
               selected={selectedAreas.includes(area)}
               onClick={() => {
+                if (navigationTimerRef.current !== null) return;
                 setSelectedAreas((current) =>
                   current.includes(area)
                     ? current.filter((selectedArea) => selectedArea !== area)
@@ -73,7 +99,8 @@ export default function LeakTesting() {
         <div className="mt-10" />
         <SelectableOption
           label={t("common:cta.confirm")}
-          onClick={() => setSelectionError(selectedAreas.length === 0)}
+          selected={isContinuing}
+          onClick={handleConfirm}
         />
         <button
           type="button"
