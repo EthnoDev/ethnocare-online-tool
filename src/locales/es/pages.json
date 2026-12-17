@@ -92,6 +92,7 @@
     "noticeTitle": "Burbujas de la tela",
     "noticeDescription": "Algunas burbujas pequeñas pueden provenir del aire atrapado en la tela; esto es normal. Asegúrese de que las burbujas no provengan de ese aire antes de reportar una fuga.",
     "selectDefectiveArea": "Seleccione la zona defectuosa (puede seleccionar varias opciones)",
+    "selectionRequired": "Seleccione al menos una opción.",
     "areas": {
       "pump": "Bomba",
       "valve": "Válvula",

@@ -92,6 +92,7 @@
     "noticeTitle": "Bulles provenant du tissu",
     "noticeDescription": "De petites bulles peuvent provenir de l'air emprisonné dans le tissu — c'est normal. Assurez-vous que les bulles ne proviennent pas de cet air avant de signaler une fuite.",
     "selectDefectiveArea": "Veuillez sélectionner la zone défectueuse (vous pouvez en sélectionner plusieurs options)",
+    "selectionRequired": "Veuillez sélectionner au moins une option.",
     "areas": {
       "pump": "Pompe",
       "valve": "Valve",

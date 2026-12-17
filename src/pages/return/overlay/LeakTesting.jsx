@@ -11,6 +11,7 @@ const defectiveAreas = ["pump", "valve", "bladder", "unknown"];
 export default function LeakTesting() {
   const { t } = useTranslation(["pages", "common"]);
   const [selectedAreas, setSelectedAreas] = useState([]);
+  const [selectionError, setSelectionError] = useState(false);
 
   return (
     <PageWrapper showBack={true} backTo="/return/overlay/product-information">
@@ -50,19 +51,30 @@ export default function LeakTesting() {
               key={area}
               label={t(`overlayLeakTestingReturn.areas.${area}`)}
               selected={selectedAreas.includes(area)}
-              onClick={() => setSelectedAreas((current) =>
-                current.includes(area)
-                  ? current.filter((selectedArea) => selectedArea !== area)
-                  : [...current, area]
-              )}
+              onClick={() => {
+                setSelectedAreas((current) =>
+                  current.includes(area)
+                    ? current.filter((selectedArea) => selectedArea !== area)
+                    : [...current, area]
+                );
+                setSelectionError(false);
+              }}
               widthClass="w-full"
               heightClass="min-h-10"
               className="py-2 [&>span:first-child]:shrink-0 [&>span:last-child]:whitespace-normal"
             />
           ))}
         </div>
+        {selectionError && (
+          <p className="mt-2 text-center text-sm text-red-600" role="alert">
+            {t("overlayLeakTestingReturn.selectionRequired")}
+          </p>
+        )}
         <div className="mt-10" />
-        <SelectableOption label={t("common:cta.confirm")} disabled />
+        <SelectableOption
+          label={t("common:cta.confirm")}
+          onClick={() => setSelectionError(selectedAreas.length === 0)}
+        />
         <button
           type="button"
           disabled
