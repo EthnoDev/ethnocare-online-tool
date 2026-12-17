@@ -91,7 +91,13 @@
     "description": "Suivez les instructions de la vidéo ci-dessous pour trouver l'origine de la fuite",
     "noticeTitle": "Bulles provenant du tissu",
     "noticeDescription": "De petites bulles peuvent provenir de l'air emprisonné dans le tissu — c'est normal. Assurez-vous que les bulles ne proviennent pas de cet air avant de signaler une fuite.",
-    "selectDefectiveArea": "Veuillez sélectionner la zone défectueuse (vous pouvez en sélectionner plusieurs options)"
+    "selectDefectiveArea": "Veuillez sélectionner la zone défectueuse (vous pouvez en sélectionner plusieurs options)",
+    "areas": {
+      "pump": "Pompe",
+      "valve": "Valve",
+      "bladder": "Cellules d'air",
+      "unknown": "Inconnu"
+    }
   },
   "overlayAdditionalInformationReturn": {
     "title": "Informations supplémentaires",

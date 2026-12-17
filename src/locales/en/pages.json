@@ -86,7 +86,13 @@
     "description": "Follow the instructions in the video below to find the leak's origin",
     "noticeTitle": "Fabric Bubbles",
     "noticeDescription": "Some small bubbles may come from air trapped in the fabric — this is normal. Make sure the bubbles are not from that before reporting a leak.",
-    "selectDefectiveArea": "Please select the defective area (you may select several options)"
+    "selectDefectiveArea": "Please select the defective area (you may select several options)",
+    "areas": {
+      "pump": "Pump",
+      "valve": "Valve",
+      "bladder": "Bladder",
+      "unknown": "Unknown"
+    }
   },
   "overlayAdditionalInformationReturn": {
     "title": "Additional Information",

@@ -91,7 +91,13 @@
     "description": "Befolgen Sie die Anweisungen im folgenden Video, um die Ursache der Undichtigkeit zu finden",
     "noticeTitle": "Bläschen aus dem Gewebe",
     "noticeDescription": "Kleine Bläschen können durch im Gewebe eingeschlossene Luft entstehen — das ist normal. Stellen Sie sicher, dass die Bläschen nicht daher stammen, bevor Sie eine Undichtigkeit melden.",
-    "selectDefectiveArea": "Bitte wählen Sie den defekten Bereich aus (Sie können mehrere Optionen auswählen)"
+    "selectDefectiveArea": "Bitte wählen Sie den defekten Bereich aus (Sie können mehrere Optionen auswählen)",
+    "areas": {
+      "pump": "Pumpe",
+      "valve": "Ventil",
+      "bladder": "Luftkammer",
+      "unknown": "Unbekannt"
+    }
   },
   "overlayAdditionalInformationReturn": {
     "title": "Zusätzliche Informationen",

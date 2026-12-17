@@ -1,10 +1,16 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "../../../components/PageWrapper";
+import SelectableOption from "../../../components/SelectableOption";
+import SelectableOption2 from "../../../components/SelectableOption2";
 import YouTubeEmbed from "../../../components/YouTubeEmbed";
 import ExclamationIcon from "../../../assets/exclamation.svg";
 
+const defectiveAreas = ["pump", "valve", "bladder", "unknown"];
+
 export default function LeakTesting() {
-  const { t } = useTranslation("pages");
+  const { t } = useTranslation(["pages", "common"]);
+  const [selectedAreas, setSelectedAreas] = useState([]);
 
   return (
     <PageWrapper showBack={true} backTo="/return/overlay/product-information">
@@ -38,6 +44,32 @@ export default function LeakTesting() {
         <p className="mt-4 text-center text-base text-slate-500">
           {t("overlayLeakTestingReturn.selectDefectiveArea")}
         </p>
+        <div className="mx-auto mt-8 grid w-full max-w-[288px] grid-cols-2 gap-4">
+          {defectiveAreas.map((area) => (
+            <SelectableOption2
+              key={area}
+              label={t(`overlayLeakTestingReturn.areas.${area}`)}
+              selected={selectedAreas.includes(area)}
+              onClick={() => setSelectedAreas((current) =>
+                current.includes(area)
+                  ? current.filter((selectedArea) => selectedArea !== area)
+                  : [...current, area]
+              )}
+              widthClass="w-full"
+              heightClass="min-h-10"
+              className="py-2 [&>span:first-child]:shrink-0 [&>span:last-child]:whitespace-normal"
+            />
+          ))}
+        </div>
+        <div className="mt-10" />
+        <SelectableOption label={t("common:cta.confirm")} disabled />
+        <button
+          type="button"
+          disabled
+          className="w-full py-3 rounded-md text-gray-400"
+        >
+          {t("common:cta.skip")}
+        </button>
       </div>
     </PageWrapper>
   );
