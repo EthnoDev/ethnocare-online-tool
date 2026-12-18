@@ -42,12 +42,12 @@
     "descriptionClinic": "Did you try the troubleshooting steps provided in the assistance tool?",
     "descriptionDistributor": "Did the returnee try the troubleshooting steps provided in the assistance tool?",
     "option1": "Yes, continue",
-    "option2": "No, let's try",
-    "note": "*If not, try using our assistance tool to see if it can provide a solution before proceeding with the return."
+    "option2": "No, let's try it",
+    "note": "*If you haven't tried it yet, use our assistance tool to see whether it can help before proceeding with the return."
   },
   "productInformationsOverlayReturn": {
-    "title": "Product Informations",
-    "description": "You can access the requested information by flipping the product inside out",
+    "title": "Product Information",
+    "description": "You can find the requested information by turning the product inside out.",
     "versionTitle": "Overlay version",
     "versionPlaceholder": "OV (Transtibial), OVTF (Transfemoral)",
     "transtibial": "Transtibial",
@@ -58,17 +58,17 @@
     "sizeRequired": "Please select the Overlay size.",
     "lotNumberTitle": "Overlay lot number",
     "lotNumberRequired": "Please complete all parts of the Overlay lot number.",
-    "reasonUnavailable": "The return reason is unavailable. Please enter it again.",
+    "reasonUnavailable": "The selected return reason is no longer available. Please select it again.",
     "returnToBasicInformation": "Return to basic information",
     "lotNumberParts": {
-      "year": "Lot number first part",
-      "month": "Lot number second part",
-      "day": "Lot number third part"
+      "year": "First part of the lot number",
+      "month": "Second part of the lot number",
+      "day": "Third part of the lot number"
     }
   },
   "overlayIdentifyProblemReturn": {
     "title": "Identify the Problem",
-    "description": "Select the issue with your product",
+    "description": "Select the issues you are experiencing with your product",
     "multipleOptions": "(You may select several options)",
     "unknownSkip": "Unknown, skip",
     "selectionRequired": "Please select at least one issue.",
@@ -85,8 +85,8 @@
     "title": "Leak Testing",
     "description": "Follow the instructions in the video below to find the leak's origin",
     "noticeTitle": "Fabric Bubbles",
-    "noticeDescription": "Some small bubbles may come from air trapped in the fabric — this is normal. Make sure the bubbles are not from that before reporting a leak.",
-    "selectDefectiveArea": "Please select the defective area (you may select several options)",
+    "noticeDescription": "Small bubbles may be caused by air trapped in the fabric; this is normal. Before reporting a leak, check that the bubbles are not caused by trapped air.",
+    "selectDefectiveArea": "Select the defective area(s); you may select more than one.",
     "selectionRequired": "Please select at least one option.",
     "areas": {
       "pump": "Pump",
@@ -97,8 +97,8 @@
   },
   "overlayPumpMaintenanceReturn": {
     "title": "Pump Maintenance",
-    "description": "You may try to perform a pump maintenance to solve your issue",
-    "instructions": "If you perform this for the first time clean the pump, then use the Overlay for 2-3 days. If the problem persists return us the product.",
+    "description": "You can try performing maintenance on the pump to resolve the issue.",
+    "instructions": "If you have not done this before, clean the pump, then use the Overlay for 2–3 days. If the problem persists, return the product to us.",
     "continueReturn": "Continue the return process"
   },
   "overlayAdditionalInformationReturn": {
@@ -115,12 +115,12 @@
     "no": "No"
   },
   "productInformationsUnderlayReturn": {
-    "title": "Product Informations",
-    "description": "You can access the requested information by flipping the product inside out",
+    "title": "Product Information",
+    "description": "You can find the requested information by turning the product inside out.",
     "designTitle": "Product design",
-    "openLabel": "Underlay Open",
-    "closedLabel": "Underlay Closed",
-    "designInfo": "About product design",
+    "openLabel": "Open Underlay",
+    "closedLabel": "Closed Underlay",
+    "designInfo": "About the product design",
     "designClose": "Close",
     "designPlaceholder": "Select product design",
     "designRequired": "Please select the product design.",
@@ -131,8 +131,8 @@
     "closed": "Closed"
   },
   "productInformationsLinerReturn": {
-    "title": "Product Informations",
-    "description": "You can access the requested information by looking on the bottom of your liner",
+    "title": "Product Information",
+    "description": "You can find the requested information on the bottom of your liner.",
     "suspensionTitle": "Suspension type",
     "suspensionPlaceholder": "Cushion (Non-locking), Pin (Locking)",
     "suspensionInfo": "About suspension type",
@@ -159,7 +159,7 @@
     "cushion": "Cushion"
   },
   "customerInformationsReturn": {
-    "title": "Customer Informations",
+    "title": "Customer Information",
     "customerAddress": "Customer address",
     "addressLine": "Address line",
     "city": "City",
@@ -186,19 +186,19 @@
     "otherOption": "Other",
     "otherOptionDescription": "View other return options",
     "refund": "Refund",
-    "refundNote": "*Please note that the refund can only be issued by the original place of purchase",
+    "refundNote": "*Please note that refunds can only be issued by the original place of purchase.",
     "otherRequest": "Other Request",
     "otherRequestDescription": "Describe your request",
     "otherRequestPlaceholder": "Example message...",
     "otherRequestRequired": "Please describe your request."
   },
   "returnComplete": {
-    "title": "Returning the Defective Device",
+    "title": "Return Information",
     "addressIntroduction": "All returned products should be sent to the following address:",
-    "addressLine1": "Suite 500, 240 Saint-Jacques",
-    "addressLine2": "Street, Montreal, QC, Canada, H2Y 1L9",
-    "commentsTitle": "Additional Comments and/or Questions",
-    "uploadPhoto": "Upload photo",
+    "addressLine1": "Suite 500, 240 Saint-Jacques Street",
+    "addressLine2": "Montreal, QC, Canada, H2Y 1L9",
+    "commentsTitle": "Additional comments or questions",
+    "uploadPhoto": "Upload photos",
     "photoCountError": "You can select up to 5 photos.",
     "photoTypeError": "Please select JPEG, PNG, or WebP photos.",
     "photoSizeError": "Each photo must be 10 MB or smaller.",
@@ -206,7 +206,7 @@
     "removePhotoButton": "Remove"
   },
   "basicInformationsReturn": {
-    "title": "Basic Informations",
+    "title": "Basic Information",
     "description": "Fill out the return information",
     "product": "Product",
     "productPlaceholder": "Ethnocare product",
@@ -217,15 +217,15 @@
     "initialFitDateNote": "An approximate date is acceptable",
     "initialFitDateInvalid": "Enter a valid initial fit date.",
     "neverFitted": "The product has never been fitted",
-    "reason": "Reason of return",
+    "reason": "Reason for return",
     "reasonPlaceholder": "Reason",
     "reasonRequired": "Please select the reason for the return.",
     "additionalComments": "Additional comments",
     "additionalCommentsPlaceholder": "Example message...",
-    "additionalCommentsDescription": "Please fill in additional comments to help us have a better understanding of the issue.",
+    "additionalCommentsDescription": "Please add any details that will help us better understand the issue.",
     "additionalCommentsRequired": "Please enter additional comments.",
     "warrantyTitle": "Out of warranty",
-    "warrantyDescription": "It seems that your product is outside of the warranty period. Please contact us at <bold>Clinics@ethnocare.ca</bold> if you need more information.",
+    "warrantyDescription": "Your product appears to be outside the warranty period. Please contact us at <bold>Clinics@ethnocare.ca</bold> if you need more information.",
     "warrantyClose": "Close",
     "saveError": "Your answers could not be saved. Please try again.",
     "returnReasons": {
@@ -270,7 +270,7 @@
     "errorCircumference": "Please choose a circumference.",
     "errorLength": "Please choose a length.",
     "errorSide": "Please choose a side.",
-    "errorSuspension": "Please choose a suspension."
+    "errorSuspension": "Please choose a suspension system."
   },
   "problemAssistance": {
     "title": "Problem",
@@ -306,7 +306,7 @@
     "demand": "Once completed, choose the issue:",
     "valve": "Bubbles coming from the Valve",
     "pump": "Bubbles coming from the Pump",
-    "none": "No bubbles, or bubbles coming from elsewhere"
+    "none": "No bubbles or bubbles coming from elsewhere"
   },
   "pumpMaintenanceAssistance": {
     "title": "Pump Maintenance",
@@ -353,7 +353,7 @@
   },
   "adjustmentGuidesAssistance": {
     "title": "Adjustment Guides",
-    "description": "Our Lycra Overlay can be tailored to better fit different body shapes. The guides below show key adjustment areas and suggestions to improve fit and comfort.",
+    "description": "Our Lycra Overlay can be altered to fit a wider range of body shapes. The guides below show key adjustment areas and ways to improve comfort.",
     "enlargement": "Enlarge Overlay",
     "reduction": "Reduce Overlay",
     "note_title": "Modification Warning",
@@ -526,9 +526,9 @@
     "length": "Liner Length",
     "seal": "Design",
     "silicone": "Silicone",
-    "note_title": "Fitting Instruction",
+    "note_title": "Fitting Instructions",
     "notice_title": "Important Notice",
-    "notice_body": "When paired with a suspension sleeve the Open Underlay requires a special fitting procedure.",
+    "notice_body": "When used with a suspension sleeve, the Open Underlay requires a special fitting procedure.",
     "see_instructions": "See instructions",
     "note_body_closed": "Ensure the Closed Underlay sits <bold>{{measurement}}</bold> under the top edge of the liner.",
     "note_body_open": "Ensure the Open Underlay sits <bold>{{measurement}}</bold> from the distal end.",

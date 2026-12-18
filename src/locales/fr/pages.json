@@ -46,13 +46,13 @@
     "descriptionClinic": "Avez-vous essayé les étapes de dépannage fournies dans l'outil d'assistance ?",
     "descriptionDistributor": "Le client a-t-il essayé les étapes de dépannage fournies dans l'outil d'assistance ?",
     "option1": "Oui, continuer",
-    "option2": "Non, essayons",
-    "note": "*Si ce n'est pas le cas, essayez notre outil d'assistance pour voir s'il peut vous proposer une solution avant de poursuivre le retour."
+    "option2": "Non, essayons l'outil.",
+    "note": "*Si vous ne l'avez pas encore essayé, utilisez notre outil d'assistance pour voir s'il peut vous aider avant de poursuivre le processus de retour."
   },
 
   "productInformationsOverlayReturn": {
     "title": "Informations sur le produit",
-    "description": "Vous pouvez accéder aux informations demandées en retournant le produit à l'envers",
+    "description": "Vous trouverez les informations demandées en retournant le produit à l'envers.",
     "versionTitle": "Version de l'Overlay",
     "versionPlaceholder": "OV (Transtibial), OVTF (Transfémoral)",
     "transtibial": "Transtibial",
@@ -63,7 +63,7 @@
     "sizeRequired": "Veuillez sélectionner la taille de l'Overlay.",
     "lotNumberTitle": "Numéro de lot de l'Overlay",
     "lotNumberRequired": "Veuillez remplir toutes les parties du numéro de lot de l'Overlay.",
-    "reasonUnavailable": "La raison du retour n'est pas disponible. Veuillez la saisir à nouveau.",
+    "reasonUnavailable": "La raison de retour sélectionnée n'est plus disponible. Veuillez la sélectionner à nouveau.",
     "returnToBasicInformation": "Retour aux informations de base",
     "lotNumberParts": {
       "year": "Première partie du numéro de lot",
@@ -73,7 +73,7 @@
   },
   "overlayIdentifyProblemReturn": {
     "title": "Identifier le problème",
-    "description": "Sélectionnez le problème avec votre produit",
+    "description": "Sélectionnez les problèmes que vous rencontrez avec votre produit.",
     "multipleOptions": "(Vous pouvez sélectionner plusieurs options)",
     "unknownSkip": "Inconnu, passer",
     "selectionRequired": "Veuillez sélectionner au moins un problème.",
@@ -90,8 +90,8 @@
     "title": "Test d'étanchéité",
     "description": "Suivez les instructions de la vidéo ci-dessous pour trouver l'origine de la fuite",
     "noticeTitle": "Bulles provenant du tissu",
-    "noticeDescription": "De petites bulles peuvent provenir de l'air emprisonné dans le tissu — c'est normal. Assurez-vous que les bulles ne proviennent pas de cet air avant de signaler une fuite.",
-    "selectDefectiveArea": "Veuillez sélectionner la zone défectueuse (vous pouvez en sélectionner plusieurs options)",
+    "noticeDescription": "De petites bulles peuvent être causées par de l'air emprisonné dans le tissu ; c'est normal. Avant de signaler une fuite, vérifiez que les bulles ne sont pas causées par cet air emprisonné.",
+    "selectDefectiveArea": "Veuillez sélectionner la ou les zones défectueuses (plusieurs choix possibles).",
     "selectionRequired": "Veuillez sélectionner au moins une option.",
     "areas": {
       "pump": "Pompe",
@@ -102,17 +102,17 @@
   },
   "overlayPumpMaintenanceReturn": {
     "title": "Entretien de la pompe",
-    "description": "Vous pouvez essayer d'effectuer un entretien de la pompe pour résoudre votre problème",
-    "instructions": "Si vous effectuez cette opération pour la première fois, nettoyez la pompe, puis utilisez l'Overlay pendant 2 à 3 jours. Si le problème persiste, retournez-nous le produit.",
+    "description": "Vous pouvez essayer d'effectuer l'entretien de la pompe pour résoudre le problème.",
+    "instructions": "Si vous n'avez jamais effectué cette opération, nettoyez la pompe, puis utilisez l'Overlay pendant 2 à 3 jours. Si le problème persiste, retournez-nous le produit.",
     "continueReturn": "Continuer le processus de retour"
   },
   "overlayAdditionalInformationReturn": {
     "title": "Informations supplémentaires",
-    "description": "Y a-t-il des cellules d'air à l'extérieur de l'emboîture lors d'une utilisation normale?",
+    "description": "Y a-t-il des cellules d'air à l'extérieur de l'emboîture lors d'une utilisation normale ?",
     "componentsDescription": "La pompe intégrée et la valve étaient-elles à l'extérieur de l'emboîture lors d'une utilisation normale?",
     "valveUntouchedAlt": "Pompe et valve dégagées de l'emboîture",
     "valveTouchedAlt": "Valve en contact avec l'emboîture",
-    "valveTouchedDescription": "Voici un exemple de composants à l'intérieur de l'emboîture, ce qui peut entraîner une défaillance prématurée du produit.",
+    "valveTouchedDescription": "Voici un exemple de composants qui, lorsqu'ils se trouvent à l'intérieur de l'emboîture, peuvent entraîner une défaillance prématurée du produit.",
     "noCellsAlt": "Aucune cellule d'air à l'extérieur de l'emboîture",
     "cellsOutsideAlt": "Cellules d'air à l'extérieur de l'emboîture",
     "cellsOutsideDescription": "Voici un exemple de cellules d'air à l'extérieur de l'emboîture (généralement à l'arrière).",
@@ -121,7 +121,7 @@
   },
   "productInformationsUnderlayReturn": {
     "title": "Informations sur le produit",
-    "description": "Vous pouvez accéder aux informations demandées en retournant le produit à l'envers",
+    "description": "Vous trouverez les informations demandées en retournant le produit à l'envers.",
     "designTitle": "Conception du produit",
     "openLabel": "Underlay ouvert",
     "closedLabel": "Underlay fermé",
@@ -137,7 +137,7 @@
   },
   "productInformationsLinerReturn": {
     "title": "Informations sur le produit",
-    "description": "Vous pouvez accéder aux informations demandées en regardant le bas de votre liner",
+    "description": "Vous trouverez les informations demandées sous votre liner.",
     "suspensionTitle": "Type de suspension",
     "suspensionPlaceholder": "Cushion (Non-verrouillage), Pin (Verrouillage)",
     "suspensionInfo": "À propos du type de suspension",
@@ -191,19 +191,19 @@
     "otherOption": "Autre",
     "otherOptionDescription": "Voir les autres options de retour",
     "refund": "Remboursement",
-    "refundNote": "*Veuillez noter que le remboursement ne peut être effectué que par le lieu d'achat d'origine",
+    "refundNote": "*Veuillez noter que seul le lieu d'achat d'origine peut effectuer le remboursement.",
     "otherRequest": "Autre demande",
     "otherRequestDescription": "Décrivez votre demande",
     "otherRequestPlaceholder": "Exemple de message...",
     "otherRequestRequired": "Veuillez décrire votre demande."
   },
   "returnComplete": {
-    "title": "Retour du dispositif défectueux",
+    "title": "Informations sur le retour",
     "addressIntroduction": "Tous les produits retournés doivent être envoyés à l'adresse suivante :",
     "addressLine1": "240 rue Saint-Jacques, bureau 500",
     "addressLine2": "Montréal, QC, Canada, H2Y 1L9",
-    "commentsTitle": "Commentaires et/ou questions supplémentaires",
-    "uploadPhoto": "Téléverser une photo",
+    "commentsTitle": "Commentaires ou questions supplémentaires",
+    "uploadPhoto": "Téléverser des photos",
     "photoCountError": "Vous pouvez sélectionner jusqu'à 5 photos.",
     "photoTypeError": "Veuillez sélectionner des photos JPEG, PNG ou WebP.",
     "photoSizeError": "Chaque photo doit avoir une taille maximale de 10 Mo.",
@@ -227,10 +227,10 @@
     "reasonRequired": "Veuillez sélectionner la raison pour le retour.",
     "additionalComments": "Commentaires supplémentaires",
     "additionalCommentsPlaceholder": "Exemple de message...",
-    "additionalCommentsDescription": "Veuillez ajouter des commentaires pour nous aider à mieux comprendre le problème.",
+    "additionalCommentsDescription": "Veuillez ajouter tout détail pouvant nous aider à mieux comprendre le problème.",
     "additionalCommentsRequired": "Veuillez ajouter des commentaires supplémentaires.",
     "warrantyTitle": "Hors garantie",
-    "warrantyDescription": "Il semble que votre produit ne soit plus sous garantie. Veuillez nous contacter à <bold>Clinics@ethnocare.ca</bold> si vous avez besoin de plus d'informations.",
+    "warrantyDescription": "Votre produit semble être hors de la période de garantie. Veuillez nous contacter à <bold>Clinics@ethnocare.ca</bold> si vous avez besoin de plus d'informations.",
     "warrantyClose": "Fermer",
     "saveError": "Vos réponses n'ont pas pu être enregistrées. Veuillez réessayer.",
     "returnReasons": {
@@ -280,7 +280,7 @@
     "errorCircumference": "Veuillez choisir une circonférence.",
     "errorLength": "Veuillez choisir une longueur.",
     "errorSide": "Veuillez choisir un côté.",
-    "errorSuspension": "Veuillez choisir une suspension."
+    "errorSuspension": "Veuillez choisir un système de suspension."
   },
 
   "problemAssistance": {
@@ -369,7 +369,7 @@
   },
   "adjustmentGuidesAssistance": {
     "title": "Guides d’ajustement",
-    "description": "Notre Overlay en Lycra peut être ajusté pour mieux s'adapter à différentes morphologies. Les guides ci-dessous montrent les zones clés d'ajustement et des suggestions pour améliorer l'ajustement et le confort.",
+    "description": "Notre Overlay en Lycra peut être modifié pour convenir à une plus grande variété de morphologies. Les guides ci-dessous présentent les principales zones d'ajustement et des façons d'améliorer le confort.",
     "enlargement": "Agrandir l'Overlay",
     "reduction": "Réduire l'Overlay",
     "note_title": "Avertissement de modification",
@@ -565,9 +565,9 @@
     "length": "Longueur du liner",
     "seal": "Design",
     "silicone": "Silicone",
-    "note_title": "Instruction d'ajustement",
+    "note_title": "Instructions d'ajustement",
     "notice_title": "Avis important",
-    "notice_body": "Associé à une genouillère, l'Underlay Ouvert nécessite une procédure d'ajustement spéciale.",
+    "notice_body": "Lorsqu'il est utilisé avec un manchon de suspension, l'Underlay Ouvert nécessite une procédure d'ajustement spéciale.",
     "see_instructions": "Voir les instructions",
     "note_body_closed": "Assurez-vous que l'Underlay Fermé se trouve <bold>{{measurement}}</bold> sous le bord supérieur du liner.",
     "note_body_open": "Assurez-vous que l'Underlay Ouvert se trouve à <bold>{{measurement}}</bold> de l'extrémité distale.",

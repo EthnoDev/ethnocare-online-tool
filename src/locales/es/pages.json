@@ -46,13 +46,13 @@
     "descriptionClinic": "¿Probó los pasos de solución de problemas proporcionados en la herramienta de asistencia?",
     "descriptionDistributor": "¿El cliente probó los pasos de solución de problemas proporcionados en la herramienta de asistencia?",
     "option1": "Sí, continuar",
-    "option2": "No, intentemos",
-    "note": "*Si no, pruebe nuestra herramienta de asistencia para ver si puede ofrecerle una solución antes de continuar con la devolución."
+    "option2": "No, probemos la herramienta.",
+    "note": "*Si aún no la ha probado, use nuestra herramienta de asistencia para comprobar si puede ayudarle antes de continuar con la devolución."
   },
 
   "productInformationsOverlayReturn": {
     "title": "Información del producto",
-    "description": "Puede acceder a la información solicitada volteando el producto del revés",
+    "description": "Puede encontrar la información solicitada poniendo el producto del revés.",
     "versionTitle": "Versión del Overlay",
     "versionPlaceholder": "OV (Transtibial), OVTF (Transfemoral)",
     "transtibial": "Transtibial",
@@ -63,7 +63,7 @@
     "sizeRequired": "Seleccione la talla del Overlay.",
     "lotNumberTitle": "Número de lote del Overlay",
     "lotNumberRequired": "Complete todas las partes del número de lote del Overlay.",
-    "reasonUnavailable": "El motivo de la devolución no está disponible. Introdúzcalo de nuevo.",
+    "reasonUnavailable": "El motivo de devolución seleccionado ya no está disponible. Selecciónelo de nuevo.",
     "returnToBasicInformation": "Volver a la información básica",
     "lotNumberParts": {
       "year": "Primera parte del número de lote",
@@ -73,7 +73,7 @@
   },
   "overlayIdentifyProblemReturn": {
     "title": "Identificar el problema",
-    "description": "Seleccione el problema con su producto",
+    "description": "Seleccione los problemas que presenta su producto.",
     "multipleOptions": "(Puede seleccionar varias opciones)",
     "unknownSkip": "Desconocido, omitir",
     "selectionRequired": "Seleccione al menos un problema.",
@@ -90,8 +90,8 @@
     "title": "Prueba de fugas",
     "description": "Siga las instrucciones del video a continuación para encontrar el origen de la fuga",
     "noticeTitle": "Burbujas de la tela",
-    "noticeDescription": "Algunas burbujas pequeñas pueden provenir del aire atrapado en la tela; esto es normal. Asegúrese de que las burbujas no provengan de ese aire antes de reportar una fuga.",
-    "selectDefectiveArea": "Seleccione la zona defectuosa (puede seleccionar varias opciones)",
+    "noticeDescription": "Es posible que aparezcan burbujas pequeñas por el aire atrapado en el tejido; esto es normal. Antes de informar de una fuga, compruebe que no se deban al aire atrapado.",
+    "selectDefectiveArea": "Seleccione la zona o las zonas defectuosas (puede elegir varias).",
     "selectionRequired": "Seleccione al menos una opción.",
     "areas": {
       "pump": "Bomba",
@@ -102,8 +102,8 @@
   },
   "overlayPumpMaintenanceReturn": {
     "title": "Mantenimiento de la bomba",
-    "description": "Puede intentar realizar el mantenimiento de la bomba para resolver su problema",
-    "instructions": "Si realiza este procedimiento por primera vez, limpie la bomba y luego use el Overlay durante 2 a 3 días. Si el problema persiste, devuélvanos el producto.",
+    "description": "Puede intentar realizar el mantenimiento de la bomba para resolver el problema.",
+    "instructions": "Si nunca ha realizado este procedimiento, limpie la bomba y luego use el Overlay durante 2 a 3 días. Si el problema persiste, devuélvanos el producto.",
     "continueReturn": "Continuar con la devolución"
   },
   "overlayAdditionalInformationReturn": {
@@ -112,7 +112,7 @@
     "componentsDescription": "¿Estaban la bomba integrada y la válvula fuera del encaje durante el uso habitual?",
     "valveUntouchedAlt": "Bomba y válvula sin contacto con el encaje",
     "valveTouchedAlt": "Válvula en contacto con el encaje",
-    "valveTouchedDescription": "Este es un ejemplo de componentes dentro del encaje, lo que puede provocar un fallo prematuro del producto.",
+    "valveTouchedDescription": "Este es un ejemplo de componentes que, al estar dentro del encaje, pueden provocar un fallo prematuro del producto.",
     "noCellsAlt": "Ninguna celda de aire fuera del encaje",
     "cellsOutsideAlt": "Celdas de aire fuera del encaje",
     "cellsOutsideDescription": "Este es un ejemplo de celdas de aire fuera del encaje (generalmente en la parte posterior).",
@@ -121,7 +121,7 @@
   },
   "productInformationsUnderlayReturn": {
     "title": "Información del producto",
-    "description": "Puede acceder a la información solicitada volteando el producto del revés",
+    "description": "Puede encontrar la información solicitada poniendo el producto del revés.",
     "designTitle": "Diseño del producto",
     "openLabel": "Underlay abierto",
     "closedLabel": "Underlay cerrado",
@@ -130,14 +130,14 @@
     "designPlaceholder": "Seleccione el diseño del producto",
     "designRequired": "Seleccione el diseño del producto.",
     "sizeRequired": "Seleccione la talla del Underlay.",
-    "sizeTitle": "Tamaño del Underlay",
+    "sizeTitle": "Talla del Underlay",
     "sizePlaceholder": "Código dentro del dobladillo superior",
     "open": "Abierto",
     "closed": "Cerrado"
   },
   "productInformationsLinerReturn": {
     "title": "Información del producto",
-    "description": "Puede acceder a la información solicitada mirando la parte inferior de su liner",
+    "description": "Puede encontrar la información solicitada en la parte inferior de su liner.",
     "suspensionTitle": "Tipo de suspensión",
     "suspensionPlaceholder": "Cushion (No bloqueante), Pin (Bloqueante)",
     "suspensionInfo": "Acerca del tipo de suspensión",
@@ -191,19 +191,19 @@
     "otherOption": "Otro",
     "otherOptionDescription": "Vea otras opciones de devolución",
     "refund": "Reembolso",
-    "refundNote": "*Tenga en cuenta que el reembolso solo puede ser emitido por el lugar de compra original",
+    "refundNote": "*Tenga en cuenta que solo el establecimiento donde se realizó la compra original puede emitir el reembolso.",
     "otherRequest": "Otra solicitud",
     "otherRequestDescription": "Describa su solicitud",
     "otherRequestPlaceholder": "Ejemplo de mensaje...",
     "otherRequestRequired": "Describa su solicitud."
   },
   "returnComplete": {
-    "title": "Devolución del dispositivo defectuoso",
+    "title": "Información sobre la devolución",
     "addressIntroduction": "Todos los productos devueltos deben enviarse a la siguiente dirección:",
-    "addressLine1": "Suite 500, 240 Saint-Jacques",
-    "addressLine2": "Street, Montreal, QC, Canada, H2Y 1L9",
-    "commentsTitle": "Comentarios y/o preguntas adicionales",
-    "uploadPhoto": "Subir foto",
+    "addressLine1": "Suite 500, 240 Saint-Jacques Street",
+    "addressLine2": "Montreal, QC, Canada, H2Y 1L9",
+    "commentsTitle": "Comentarios o preguntas adicionales",
+    "uploadPhoto": "Subir fotos",
     "photoCountError": "Puede seleccionar hasta 5 fotos.",
     "photoTypeError": "Seleccione fotos JPEG, PNG o WebP.",
     "photoSizeError": "Cada foto debe tener un tamaño máximo de 10 MB.",
@@ -212,7 +212,7 @@
   },
   "basicInformationsReturn": {
     "title": "Información básica",
-    "description": "Complete la información de devolución",
+    "description": "Complete la información para la devolución",
     "product": "Producto",
     "productPlaceholder": "Producto Ethnocare",
     "productRequired": "Seleccione el producto que desea devolver.",
@@ -224,13 +224,13 @@
     "neverFitted": "El producto nunca se ha ajustado",
     "reason": "Motivo de la devolución",
     "reasonPlaceholder": "Motivo",
-    "reasonRequired": "Seleccione el motivo para la devolución.",
+    "reasonRequired": "Seleccione el motivo de la devolución.",
     "additionalComments": "Comentarios adicionales",
     "additionalCommentsPlaceholder": "Ejemplo de mensaje...",
-    "additionalCommentsDescription": "Añada comentarios adicionales para ayudarnos a comprender mejor su problema.",
+    "additionalCommentsDescription": "Añada cualquier detalle que nos ayude a comprender mejor el problema.",
     "additionalCommentsRequired": "Introduzca comentarios adicionales.",
     "warrantyTitle": "Fuera de garantía",
-    "warrantyDescription": "Parece que su producto está fuera del período de garantía. Contáctenos en <bold>Clinics@ethnocare.ca</bold> si necesita más información.",
+    "warrantyDescription": "Su producto parece estar fuera del período de garantía. Contáctenos en <bold>Clinics@ethnocare.ca</bold> si necesita más información.",
     "warrantyClose": "Cerrar",
     "saveError": "No se pudieron guardar sus respuestas. Inténtelo de nuevo.",
     "returnReasons": {
@@ -280,7 +280,7 @@
     "errorCircumference": "Por favor, elija una circunferencia.",
     "errorLength": "Por favor, elija una longitud.",
     "errorSide": "Por favor, elija un lado.",
-    "errorSuspension": "Por favor, elija una suspensión."
+    "errorSuspension": "Seleccione un sistema de suspensión."
   },
 
   "problemAssistance": {
@@ -369,7 +369,7 @@
   },
   "adjustmentGuidesAssistance": { 
     "title": "Guías de ajuste",
-    "description": "Nuestro Overlay de Lycra se puede ajustar para adaptarse mejor a diferentes tipos de cuerpo. Las guías a continuación muestran las áreas clave de ajuste y sugerencias para mejorar el ajuste y la comodidad.",
+    "description": "Nuestro Overlay de Lycra puede modificarse para adaptarse a una mayor variedad de formas corporales. Las guías siguientes muestran las principales zonas de ajuste y formas de mejorar la comodidad.",
     "enlargement": "Agrandar el Overlay",
     "reduction": "Reducir el Overlay",
     "note_title": "Advertencia de modificación",
@@ -565,9 +565,9 @@
     "length": "Longitud del liner",
     "seal": "Diseño",
     "silicone": "Silicona",
-    "note_title": "Instrucción de ajuste",
+    "note_title": "Instrucciones de ajuste",
     "notice_title": "Aviso importante",
-    "notice_body": "Cuando se combina con una rodillera, el Underlay Abierto requiere un procedimiento de ajuste especial.",
+    "notice_body": "Cuando se utiliza con una funda de suspensión, el Underlay Abierto requiere un procedimiento de ajuste especial.",
     "see_instructions": "Ver instrucciones",
     "note_body_closed": "Asegúrese de que el Underlay Cerrado se encuentre <bold>{{measurement}}</bold> por debajo del borde superior del liner.",
     "note_body_open": "Asegúrese de que el Underlay Abierto se encuentre a <bold>{{measurement}}</bold> del extremo distal.",
